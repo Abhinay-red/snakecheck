@@ -96,12 +96,12 @@
     "id_above": 373845000
   },
   "main|cobra|Naja naja": {
-    "exhausted": false,
-    "id_above": 219925891
+    "exhausted": true,
+    "id_above": 416688057
   },
   "main|common_krait|Bungarus caeruleus": {
-    "exhausted": false,
-    "id_above": 369313813
+    "exhausted": true,
+    "id_above": 415827733
   },
   "main|non_venomous|Ahaetulla nasuta": {
     "exhausted": true,
@@ -109,63 +109,75 @@
   },
   "main|non_venomous|Amphiesma stolatum": {
     "exhausted": false,
-    "id_above": 23315465
+    "id_above": 98725777
   },
   "main|non_venomous|Boiga trigonata": {
     "exhausted": false,
-    "id_above": 120287824
+    "id_above": 173163806
   },
   "main|non_venomous|Coelognathus helena": {
     "exhausted": false,
-    "id_above": 58691018
+    "id_above": 271623862
   },
   "main|non_venomous|Dendrelaphis tristis": {
     "exhausted": false,
-    "id_above": 35484754
+    "id_above": 102048244
   },
   "main|non_venomous|Eryx conicus": {
     "exhausted": false,
-    "id_above": 71290652
+    "id_above": 250396909
   },
   "main|non_venomous|Eryx johnii": {
     "exhausted": false,
-    "id_above": 79668332
+    "id_above": 197590543
   },
   "main|non_venomous|Fowlea piscator": {
     "exhausted": false,
-    "id_above": 27326131
+    "id_above": 32857593
   },
   "main|non_venomous|Indotyphlops braminus": {
     "exhausted": false,
-    "id_above": 31905796
+    "id_above": 79949795
   },
   "main|non_venomous|Lycodon aulicus": {
     "exhausted": false,
-    "id_above": 50893324
+    "id_above": 102289573
+  },
+  "main|non_venomous|Lycodon fasciolatus": {
+    "exhausted": false,
+    "id_above": 264051230
   },
   "main|non_venomous|Lycodon striatus": {
     "exhausted": false,
-    "id_above": 58177111
+    "id_above": 95009897
   },
   "main|non_venomous|Oligodon arnensis": {
     "exhausted": false,
-    "id_above": 64307281
+    "id_above": 100854285
+  },
+  "main|non_venomous|Oligodon taeniolatus": {
+    "exhausted": false,
+    "id_above": 84962722
   },
   "main|non_venomous|Ptyas mucosa": {
     "exhausted": false,
-    "id_above": 55041562
+    "id_above": 70482059
   },
   "main|non_venomous|Python molurus": {
     "exhausted": false,
-    "id_above": 33352823
+    "id_above": 37102231
+  },
+  "main|non_venomous|Serpentes": {
+    "exhausted": false,
+    "id_above": 63470824
   },
   "main|not_a_snake|Agamidae": {
     "exhausted": false,
-    "id_above": 10488291
+    "id_above": 43871358
   },
   "main|not_a_snake|Anguilliformes": {
     "exhausted": false,
-    "id_above": 73186344
+    "id_above": 202030830
   },
   "main|not_a_snake|Crassiclitellata": {
     "exhausted": true,
@@ -177,18 +189,18 @@
   },
   "main|not_a_snake|Scincidae": {
     "exhausted": false,
-    "id_above": 29691580
+    "id_above": 55980255
   },
   "main|not_a_snake|Varanidae": {
     "exhausted": false,
-    "id_above": 22698371
+    "id_above": 54715018
   },
   "main|russells_viper|Daboia russelii": {
-    "exhausted": false,
-    "id_above": 270490482
+    "exhausted": true,
+    "id_above": 416749897
   },
   "main|sawscaled_viper|Echis carinatus": {
-    "exhausted": false,
-    "id_above": 353331669
+    "exhausted": true,
+    "id_above": 416364468
   }
 }

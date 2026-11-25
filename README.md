@@ -15,6 +15,7 @@ SnakeCheck tells you from a photo whether a snake is venomous or not. The plan i
 |---|---|
 | `config/dataset.yaml` | The dataset definition: classes, species per class (including look-alike hard negatives), places per pool (India for training, Telangana held out for testing), licenses, caps and split settings. |
 | `scripts/fetch_dataset.py` | Downloads iNaturalist photos in small named batches and logs every image in `manifests/catalog.csv`. Can restore the whole dataset from the catalog. |
+| `scripts/import_old_raw.py` | Reuses the old download in `data/raw` as train-only data: looks up every observation's observer, license, place and species on iNaturalist, applies the same checks as new downloads (India minus Telangana, research grade, species fits the class, observer caps) and writes resized copies; the old files are not touched. |
 | `scripts/add_local_images.py` | Adds photos from elsewhere (your own photos, SnakeCLEF, ropes and sticks for `not_a_snake`), by default into the external test set. |
 | `scripts/build_splits.py` | Removes near-duplicate photos, splits by observer, freezes val/test in `manifests/eval_frozen.csv`, and can write `split/class/` folders. |
 | `scripts/zip_dataset.py` | Zips the split folders, manifests and training code into one file to upload to Kaggle (or Colab). |
@@ -92,6 +93,20 @@ git add manifests && git commit -m "Add batch b002"
 Downloads go at about one request per second, as iNaturalist asks, so a
 600-per-class batch takes roughly an hour. You can stop and rerun `add` with
 the same batch name; it continues where it stopped.
+
+Reusing the old `data/raw` download as extra training data:
+
+```bash
+python scripts/import_old_raw.py lookup     # observers, licenses, places, species (cached)
+python scripts/import_old_raw.py report     # what passes the checks, per class and species
+python scripts/import_old_raw.py import --batch old001 --max-per-group non_venomous:hard_negative=1458
+```
+
+`non_venomous` has `group_share` in the config: new batches aim for half
+look-alikes and half ordinary harmless snakes. The ordinary half includes a
+broad "every other harmless snake in India" query (Elapidae, Viperidae and
+Rhabdophis left out) with at most 150 photos per species, so the class covers
+many species. Every catalog row keeps its iNaturalist species name and id.
 
 Your own photos (one folder per class and photographer):
 

@@ -78,9 +78,15 @@ def cmd_resolve(cfg: dict, paths: Paths, client: INatClient) -> dict:
     out = {"taxa": {}, "places": {}, "exclude_places": {}}
     for cls, ccfg in cfg["classes"].items():
         for t in ccfg["taxa"]:
-            r = resolve_taxon(client, t["name"])
-            out["taxa"][t["name"]] = r
-            print(f"  {cls:<16} {t['name']:<24} -> {r['id']:>8}  ({r.get('observations_count')} obs)")
+            for name in [t["name"]] + list(t.get("without", [])):
+                if name in out["taxa"]:
+                    continue
+                r = resolve_taxon(client, name)
+                out["taxa"][name] = r
+                print(f"  {cls:<16} {name:<24} -> {r['id']:>8}  ({r.get('observations_count')} obs)")
+    old = load_json(paths.resolved, {})
+    if "filters" in old:
+        out["filters"] = old["filters"]
     for pool, pcfg in cfg["pools"].items():
         out["places"][pool] = [resolve_place(client, p) for p in pcfg["places"]]
         out["exclude_places"][pool] = [resolve_place(client, p) for p in pcfg.get("exclude_places", [])]
@@ -132,15 +138,31 @@ class Fetcher:
         self.seen_sha = {r["sha256"] for r in catalog}
         self.class_count = Counter((r["pool"], r["class"]) for r in catalog)
         self.observer_count = Counter((r["class"], r["observer_id"]) for r in catalog)
+        self.group_count = Counter((r["pool"], r["class"], r["group"]) for r in catalog)
+        self.species_count = Counter((r["pool"], r["class"], self.species_key(r["taxon_name"])) for r in catalog)
         self.licenses = {l.lower() for l in self.dl["licenses"]}
         self.place_ids = ",".join(str(p["id"]) for p in self.resolved["places"][pool])
         self.not_in_place = ",".join(str(p["id"]) for p in self.resolved.get("exclude_places", {}).get(pool, []))
         self.skips = Counter()
 
-    def _take_observation(self, obs: dict, cls: str, group: str, taxon: dict, want: int) -> list[dict]:
+    @staticmethod
+    def species_key(name: str) -> str:
+        """'Coelognathus helena monticollaris' -> 'Coelognathus helena' (subspecies count as the species)."""
+        parts = (name or "").split(" ")
+        return " ".join(parts[:2]) if len(parts) >= 2 else (name or "") + " "
+
+    def _take_observation(self, obs: dict, cls: str, group: str, taxon: dict, want: int,
+                          max_per_species: int | None = None) -> list[dict]:
         obs_id = str(obs["id"])
         if obs_id in self.seen_obs:
             self.skips["observation already in catalog"] += 1
+            return []
+        sp = self.species_key((obs.get("taxon") or {}).get("name", ""))
+        if max_per_species and self.species_count[(self.pool, cls, sp)] >= max_per_species:
+            self.skips["species cap reached"] += 1
+            return []
+        if max_per_species and (obs.get("taxon") or {}).get("rank") not in ("species", "subspecies", "variety", "form"):
+            self.skips["not identified to species"] += 1
             return []
         user = obs.get("user") or {}
         observer = str(user.get("id", ""))
@@ -199,9 +221,11 @@ class Fetcher:
             self.observer_count[(cls, observer)] += 1
         if rows:
             self.seen_obs.add(obs_id)
+            self.species_count[(self.pool, cls, sp)] += len(rows)
+            self.group_count[(self.pool, cls, group)] += len(rows)
         return rows
 
-    def fetch_taxon(self, cls: str, group: str, taxon_name: str, want: int) -> int:
+    def fetch_taxon(self, cls: str, group: str, taxon_name: str, want: int, tcfg: dict | None = None) -> int:
         """Download up to `want` new images of one taxon. Returns how many were saved."""
         if want <= 0:
             return 0
@@ -222,13 +246,17 @@ class Fetcher:
             }
             if self.not_in_place:
                 params["not_in_place"] = self.not_in_place
+            without = (tcfg or {}).get("without")
+            if without:
+                params["without_taxon_id"] = ",".join(str(self.resolved["taxa"][w]["id"]) for w in without)
             results = self.client.get("observations", params).get("results", [])
             if not results:
                 st["exhausted"] = True
                 break
             rows: list[dict] = []
             for obs in results:
-                new = self._take_observation(obs, cls, group, taxon, want - got)
+                new = self._take_observation(obs, cls, group, taxon, want - got,
+                                             (tcfg or {}).get("max_per_species"))
                 rows += new
                 got += len(new)
                 st["id_above"] = obs["id"]
@@ -237,6 +265,8 @@ class Fetcher:
             # Write after every page so an interrupted run loses nothing.
             append_catalog(self.paths.catalog, rows)
             save_json(self.paths.fetch_state, self.state)
+            print(f"    [{cls}] {taxon_name}: {got}/{want}  (class now "
+                  f"{self.class_count[(self.pool, cls)] + self._batch_added + got})", flush=True)
         save_json(self.paths.fetch_state, self.state)
         return got
 
@@ -250,24 +280,52 @@ class Fetcher:
             print(f"[{cls}] at cap ({have}/{ccfg['cap']}); nothing to add")
             return {}
         taxa = ccfg["taxa"]
-        quotas = split_quota(n, taxa)
+        if ccfg.get("group_share") and self.pool == "main":
+            quotas = self.group_quotas(cls, ccfg, n)
+        else:
+            quotas = split_quota(n, taxa)
         result = {}
-        print(f"[{cls}] adding up to {n} (have {have} in pool '{self.pool}')")
+        self._batch_added = 0
+        print(f"[{cls}] adding up to {n} (have {have} in pool '{self.pool}')", flush=True)
         for t, q in zip(taxa, quotas):
-            result[t["name"]] = self.fetch_taxon(cls, t.get("group", "core"), t["name"], q)
-        # Second pass: give what rare taxa could not fill to the others.
-        short = n - sum(result.values())
-        if short > 0:
-            for t in sorted(taxa, key=lambda t: -float(t.get("weight", 1))):
+            result[t["name"]] = self.fetch_taxon(cls, t.get("group", "core"), t["name"], q, t)
+            self._batch_added += result[t["name"]]
+        # Second pass: give what rare taxa could not fill to the others (in the same group
+        # when the class has group shares, so the look-alike / ordinary balance holds).
+        pools = [taxa]
+        if ccfg.get("group_share") and self.pool == "main":
+            pools = [[t for t in taxa if t.get("group", "core") == g] for g in ccfg["group_share"]]
+        for ts in pools:
+            short = sum(q for t, q in zip(taxa, quotas) if t in ts) - sum(result[t["name"]] for t in ts)
+            for t in sorted(ts, key=lambda t: -float(t.get("weight", 1))):
                 if short <= 0:
                     break
-                extra = self.fetch_taxon(cls, t.get("group", "core"), t["name"], short)
+                extra = self.fetch_taxon(cls, t.get("group", "core"), t["name"], short, t)
                 result[t["name"]] += extra
+                self._batch_added += extra
                 short -= extra
         for name, c in result.items():
             print(f"    {name:<24} +{c}")
         self.class_count[(self.pool, cls)] += sum(result.values())
         return result
+
+
+    def group_quotas(self, cls: str, ccfg: dict, n: int) -> list[int]:
+        """Split n so each group moves toward its share of the cap (e.g. half look-alikes)."""
+        taxa, cap = ccfg["taxa"], ccfg["cap"]
+        groups = list(ccfg["group_share"])
+        deficit = {g: max(0.0, ccfg["group_share"][g] * cap - self.group_count[(self.pool, cls, g)])
+                   for g in groups}
+        total = sum(deficit.values()) or 1.0
+        per_group = dict(zip(groups, split_quota(n, [{"weight": deficit[g] / total or 1e-9} for g in groups])))
+        print(f"[{cls}] group targets: " + ", ".join(
+            f"{g} +{per_group[g]} (have {self.group_count[(self.pool, cls, g)]})" for g in groups))
+        quotas = [0] * len(taxa)
+        for g in groups:
+            idx = [i for i, t in enumerate(taxa) if t.get("group", "core") == g]
+            for i, q in zip(idx, split_quota(per_group[g], [taxa[i] for i in idx])):
+                quotas[i] = q
+        return quotas
 
 
 def cmd_add(cfg, paths, client, batch, per_class, pool, classes):

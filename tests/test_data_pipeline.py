@@ -108,7 +108,7 @@ def test_download_logs_provenance_and_respects_limits(env):
     # main pool asks for India minus Telangana; the test pool asks for Telangana only
     assert all(c["place_id"] == "1" and c["not_in_place"] == "2" for c in client.calls)
     hard = [r for r in rows if r["group"] == "hard_negative"]
-    assert len(hard) > 20                                     # hard negatives get most of non_venomous
+    assert len(hard) == 20                                    # group_share: half look-alikes, half ordinary
 
 
 def test_increments_continue_and_respect_cap(env):

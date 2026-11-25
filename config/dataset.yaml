@@ -49,7 +49,10 @@ splits:
 classes:
   non_venomous:
     venomous: false
-    cap: 3500
+    cap: 3800
+    # About half look-alikes and half ordinary harmless snakes of many species,
+    # so the class is diverse and not just "rat snakes and keelbacks".
+    group_share: {hard_negative: 0.5, core: 0.5}
     taxa:
       # Hard negatives: harmless snakes that look like the venomous ones.
       # Rat snakes being called cobras was the main error last time.
@@ -61,31 +64,45 @@ classes:
       - {name: Python molurus,        group: hard_negative, weight: 1, looks_like: russells_viper}
       - {name: Boiga trigonata,       group: hard_negative, weight: 2, looks_like: sawscaled_viper}
       - {name: Oligodon arnensis,     group: hard_negative, weight: 1, looks_like: common_krait}
+      - {name: Lycodon fasciolatus,   group: hard_negative, weight: 1, looks_like: common_krait}
+      - {name: Oligodon taeniolatus,  group: hard_negative, weight: 1, looks_like: sawscaled_viper}
       # Other common harmless snakes in India.
       - {name: Coelognathus helena,   group: core, weight: 2}
-      - {name: Ahaetulla nasuta,      group: core, weight: 1}
+      - {name: Ahaetulla,             group: core, weight: 1}   # genus: iNat split A. nasuta into 4 species
       - {name: Dendrelaphis tristis,  group: core, weight: 1}
       - {name: Amphiesma stolatum,    group: core, weight: 1}
       - {name: Eryx johnii,           group: core, weight: 1}
       - {name: Indotyphlops braminus, group: core, weight: 1}
+      # Every other harmless snake in India, at most 150 photos per species, so
+      # the class covers many species. Dangerous groups and the species above
+      # are left out of this query.
+      - name: Serpentes
+        group: core
+        weight: 7
+        max_per_species: 150
+        without: [Elapidae, Viperidae, Rhabdophis, Ptyas mucosa, Fowlea piscator, Lycodon aulicus,
+                  Lycodon striatus, Eryx conicus, Python molurus, Boiga trigonata, Oligodon arnensis,
+                  Lycodon fasciolatus, Oligodon taeniolatus, Coelognathus helena,
+                  Ahaetulla, Dendrelaphis tristis, Amphiesma stolatum, Eryx johnii,
+                  Indotyphlops braminus]
   cobra:
     venomous: true
-    cap: 2500
+    cap: 3300
     taxa:
       - {name: Naja naja, group: core, weight: 1}
   russells_viper:
     venomous: true
-    cap: 2500
+    cap: 3300
     taxa:
       - {name: Daboia russelii, group: core, weight: 1}
   common_krait:
     venomous: true
-    cap: 2500
+    cap: 3300
     taxa:
       - {name: Bungarus caeruleus, group: core, weight: 1}
   sawscaled_viper:
     venomous: true
-    cap: 2500
+    cap: 3300
     taxa:
       - {name: Echis carinatus, group: core, weight: 1}
   # Not a snake: photos the app should answer "not a snake / unsure" for.
@@ -93,7 +110,7 @@ classes:
   # sticks can be added from your own photos with add_local_images.py.
   not_a_snake:
     venomous: null
-    cap: 1500
+    cap: 2000
     taxa:
       - {name: Gymnophiona,      group: core, weight: 2}
       - {name: Crassiclitellata, group: core, weight: 2}

@@ -8,6 +8,32 @@
       }
     ]
   },
+  "filters": {
+    "Elapidae": {
+      "id": 30403,
+      "name": "Elapidae",
+      "observations_count": 102783,
+      "rank": "family"
+    },
+    "Rhabdophis": {
+      "id": 28826,
+      "name": "Rhabdophis",
+      "observations_count": 7708,
+      "rank": "genus"
+    },
+    "Serpentes": {
+      "id": 85553,
+      "name": "Serpentes",
+      "observations_count": 2399613,
+      "rank": "suborder"
+    },
+    "Viperidae": {
+      "id": 30667,
+      "name": "Viperidae",
+      "observations_count": 386455,
+      "rank": "family"
+    }
+  },
   "places": {
     "external_test": [
       {
@@ -26,14 +52,14 @@
     "Agamidae": {
       "id": 31096,
       "name": "Agamidae",
-      "observations_count": 310797,
+      "observations_count": 310847,
       "rank": "family"
     },
-    "Ahaetulla nasuta": {
-      "id": 68528,
-      "name": "Ahaetulla nasuta",
-      "observations_count": 739,
-      "rank": "species"
+    "Ahaetulla": {
+      "id": 30185,
+      "name": "Ahaetulla",
+      "observations_count": 12403,
+      "rank": "genus"
     },
     "Amphiesma stolatum": {
       "id": 29832,
@@ -44,7 +70,7 @@
     "Anguilliformes": {
       "id": 47314,
       "name": "Anguilliformes",
-      "observations_count": 95302,
+      "observations_count": 95305,
       "rank": "order"
     },
     "Boiga trigonata": {
@@ -68,7 +94,7 @@
     "Crassiclitellata": {
       "id": 152943,
       "name": "Crassiclitellata",
-      "observations_count": 188419,
+      "observations_count": 188425,
       "rank": "order"
     },
     "Daboia russelii": {
@@ -89,6 +115,12 @@
       "observations_count": 1438,
       "rank": "species"
     },
+    "Elapidae": {
+      "id": 30403,
+      "name": "Elapidae",
+      "observations_count": 102783,
+      "rank": "family"
+    },
     "Eryx conicus": {
       "id": 32205,
       "name": "Eryx conicus",
@@ -104,7 +136,7 @@
     "Fowlea piscator": {
       "id": 966799,
       "name": "Fowlea piscator",
-      "observations_count": 4641,
+      "observations_count": 4642,
       "rank": "species"
     },
     "Gymnophiona": {
@@ -116,13 +148,19 @@
     "Indotyphlops braminus": {
       "id": 539844,
       "name": "Indotyphlops braminus",
-      "observations_count": 10210,
+      "observations_count": 10211,
       "rank": "species"
     },
     "Lycodon aulicus": {
       "id": 29574,
       "name": "Lycodon aulicus",
       "observations_count": 1538,
+      "rank": "species"
+    },
+    "Lycodon fasciolatus": {
+      "id": 1367260,
+      "name": "Lycodon fasciolatus",
+      "observations_count": 540,
       "rank": "species"
     },
     "Lycodon striatus": {
@@ -143,6 +181,12 @@
       "observations_count": 477,
       "rank": "species"
     },
+    "Oligodon taeniolatus": {
+      "id": 64091,
+      "name": "Oligodon taeniolatus",
+      "observations_count": 874,
+      "rank": "species"
+    },
     "Ptyas mucosa": {
       "id": 28868,
       "name": "Ptyas mucosa",
@@ -152,19 +196,37 @@
     "Python molurus": {
       "id": 32150,
       "name": "Python molurus",
-      "observations_count": 1281,
+      "observations_count": 1282,
       "rank": "species"
+    },
+    "Rhabdophis": {
+      "id": 28826,
+      "name": "Rhabdophis",
+      "observations_count": 7708,
+      "rank": "genus"
     },
     "Scincidae": {
       "id": 36982,
       "name": "Scincidae",
-      "observations_count": 464363,
+      "observations_count": 464417,
       "rank": "family"
+    },
+    "Serpentes": {
+      "id": 85553,
+      "name": "Serpentes",
+      "observations_count": 2399613,
+      "rank": "suborder"
     },
     "Varanidae": {
       "id": 39392,
       "name": "Varanidae",
-      "observations_count": 93598,
+      "observations_count": 93611,
+      "rank": "family"
+    },
+    "Viperidae": {
+      "id": 30667,
+      "name": "Viperidae",
+      "observations_count": 386455,
       "rank": "family"
     }
   }

@@ -40,7 +40,7 @@ def main():
     with zipfile.ZipFile(a.out, "w", zipfile.ZIP_STORED) as zf:   # JPEGs do not compress further
         for f in files:
             zf.write(f, arcname=f.relative_to(a.splits).as_posix())
-        for m in ("eval_frozen.csv", "splits.csv", "split_report.md"):
+        for m in ("eval_frozen.csv", "splits.csv", "split_report.md", "catalog.csv"):   # catalog: species per image
             p = ROOT / "manifests" / m
             if p.exists():
                 zf.write(p, arcname=f"manifests/{m}")
