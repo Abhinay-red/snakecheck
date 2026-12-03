@@ -1,0 +1,288 @@
+taxon_id,species,common_name,family,genus,india_rg_obs,india_observers,telangana_rg_obs,telangana_observers,andhra_rg_obs,andhra_observers,n_states,venom_risk,who_category_india,class_decision,notes,venom_source
+966799,Fowlea piscator,Chequered Keelback,Colubridae,Fowlea,3916,1786,140,83,163,80,31,harmless,,own_class,,non-venomous family/genus
+28868,Ptyas mucosa,Oriental Rat Snake,Colubridae,Ptyas,3011,1436,96,61,69,42,27,harmless,,own_class,,non-venomous family/genus
+53492,Naja naja,Indian Cobra,Elapidae,Naja,2211,974,85,54,66,50,24,dangerous,1,own_class,,WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1304708,Craspedocephalus malabaricus,Malabarian Pit Viper,Viperidae,Craspedocephalus,1697,592,0,0,0,0,5,dangerous,2,own_class,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+29832,Amphiesma stolatum,Buff Striped Keelback,Colubridae,Amphiesma,1489,935,28,26,83,59,27,harmless,,own_class,,non-venomous family/genus
+30687,Daboia russelii,Russell's Viper,Viperidae,Daboia,1376,784,57,45,74,40,26,dangerous,1,own_class,,WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+30264,Coelognathus helena,Trinket Snake,Colubridae,Coelognathus,1090,613,24,21,58,30,19,harmless,,own_class,,non-venomous family/genus
+29574,Lycodon aulicus,Indian Wolf Snake,Colubridae,Lycodon,1073,694,8,7,27,22,30,harmless,,own_class,,non-venomous family/genus
+539844,Indotyphlops braminus,Brahminy Blindsnake,Typhlopidae,Indotyphlops,1057,701,33,26,61,39,29,harmless,,own_class,,non-venomous family/genus
+1304706,Craspedocephalus gramineus,Common Bamboo Viper,Viperidae,Craspedocephalus,1036,439,3,2,71,35,11,dangerous,2,own_class,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+32150,Python molurus,Indian Python,Pythonidae,Python,948,620,28,23,44,33,22,harmless,,own_class,,non-venomous family/genus
+96224,Bungarus caeruleus,Common Krait,Elapidae,Bungarus,905,565,29,27,56,34,23,dangerous,1,own_class,,WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+26654,Dendrelaphis tristis,Common Bronzeback Tree Snake,Colubridae,Dendrelaphis,881,537,74,45,103,54,23,harmless,,own_class,,non-venomous family/genus
+31079,Echis carinatus,Saw-scaled Viper,Viperidae,Echis,853,516,10,10,60,39,15,dangerous,1,own_class,,WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+64091,Oligodon taeniolatus,Streaked Kukri Snake,Colubridae,Oligodon,781,522,31,26,77,51,15,harmless,,own_class,,non-venomous family/genus
+68530,Hypnale hypnale,Hump-nosed Viper,Viperidae,Hypnale,771,443,0,0,0,0,5,dangerous,1,own_class,,WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+32205,Eryx conicus,Rough-scaled Sand Boa,Boidae,Eryx,753,528,48,40,54,37,19,harmless,,own_class,,non-venomous family/genus
+1161474,Ahaetulla oxyrhynca,Indian Vine Snake,Colubridae,Ahaetulla,727,442,45,33,97,55,13,mild,,own_class,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+1161478,Ahaetulla borealis,Northern Western Ghats Vine Snake,Colubridae,Ahaetulla,702,328,0,0,0,0,3,mild,,own_class,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+29550,Lycodon travancoricus,Travancore Wolf Snake,Colubridae,Lycodon,528,338,0,0,2,2,10,harmless,,own_class,,non-venomous family/genus
+1367260,Lycodon fasciolatus,Russell's Wolf Snake,Colubridae,Lycodon,440,291,13,12,44,27,10,harmless,,own_class,,non-venomous family/genus
+1161477,Ahaetulla farnsworthi,Farnsworth's Vine Snake,Colubridae,Ahaetulla,422,201,0,0,0,0,1,mild,,own_class,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+27650,Boiga trigonata,Common Cat Snake,Colubridae,Boiga,381,246,21,14,29,21,22,mild,,own_class,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+1218631,Rhabdophis plumbicolor,Green Keelback,Colubridae,Rhabdophis,381,274,9,8,12,10,14,dangerous,,own_class,UNCERTAIN: rear-fanged keelback; R. subminiatus has caused severe/fatal bites in Asia; no WHO category,Reptile Database; case reports (verify)
+29273,Oligodon arnensis,Banded kukri snake,Colubridae,Oligodon,377,251,32,25,63,40,6,harmless,,own_class,,non-venomous family/genus
+1499804,Sahyadriophis beddomei,Nilgiri keelback,Colubridae,Sahyadriophis,372,238,0,0,0,0,3,harmless,,own_class,,non-venomous family/genus
+32227,Eryx johnii,Red Sand Boa,Boidae,Eryx,341,266,12,11,28,18,15,harmless,,own_class,,non-venomous family/genus
+29553,Lycodon striatus,Barred Wolf Snake,Colubridae,Lycodon,246,181,15,12,32,26,21,harmless,,own_class,,non-venomous family/genus
+318698,Hydrophis schistosus,Beaked Sea Snake,Elapidae,Hydrophis,233,152,0,0,6,4,10,dangerous,2,own_class,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+27689,Boiga forsteni,Forsten's Cat Snake,Colubridae,Boiga,226,171,2,2,15,9,18,mild,,own_class,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+1367338,Oligodon tillacki,Tillack's Kukri Snake,Colubridae,Oligodon,212,156,0,0,1,1,7,harmless,,own_class,,non-venomous family/genus
+1161475,Ahaetulla malabarica,Malabar Vine Snake,Colubridae,Ahaetulla,207,120,0,0,0,0,3,mild,,own_class,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+539608,Dendrelaphis chairecacos,Karnataka Bronzeback,Colubridae,Dendrelaphis,195,157,0,0,0,0,7,harmless,,own_class,,non-venomous family/genus
+27965,Atretium schistosum,Split Keelback,Colubridae,Atretium,188,108,8,4,48,22,8,harmless,,own_class,,non-venomous family/genus
+1304809,Craspedocephalus anamallensis,Anamala Pit Viper,Viperidae,Craspedocephalus,184,108,0,0,0,0,2,dangerous,2,own_class,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+27659,Boiga nuchalis,Collared Cat Snake,Colubridae,Boiga,179,132,0,0,0,0,4,mild,,own_class,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+1367339,Oligodon russelius,Russell's Kukri Snake,Colubridae,Oligodon,167,121,1,1,0,0,16,harmless,,own_class,,non-venomous family/genus
+27207,Chrysopelea ornata,Golden Tree Snake,Colubridae,Chrysopelea,166,141,0,0,2,2,15,mild,,own_class,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+200842,Boiga beddomei,Beddome's Cat Snake,Colubridae,Boiga,163,109,0,0,0,0,4,mild,,own_class,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+30431,Calliophis nigrescens,Black Coralsnake,Elapidae,Calliophis,155,117,0,0,0,0,4,dangerous,,own_class,"coral snake: potent venom, very few recorded bites; treat as dangerous",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+32218,Eryx whitakeri,Whitaker’s sand boa,Boidae,Eryx,152,116,0,0,0,0,5,harmless,,own_class,,non-venomous family/genus
+1304707,Craspedocephalus macrolepis,Large-scaled Pit Viper,Viperidae,Craspedocephalus,152,110,0,0,0,0,2,dangerous,2,own_class,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1403186,Amphiesma monticola,Wynad Keelback,Colubridae,Amphiesma,149,120,0,0,0,0,4,harmless,,other_harmless,,non-venomous family/genus
+27357,Cerberus rynchops,Asian Bockadam,Homalopsidae,Cerberus,148,95,0,0,17,9,10,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+30448,Bungarus fasciatus,Banded Krait,Elapidae,Bungarus,148,106,1,1,3,2,11,dangerous,2,own_class_watch,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1161476,Ahaetulla isabellina,Wall's Vine Snake,Colubridae,Ahaetulla,138,98,0,0,0,0,2,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+28679,Sibynophis subpunctatus,Black-headed snake,Colubridae,Sibynophis,136,120,12,12,10,10,12,harmless,,other_harmless,,non-venomous family/genus
+32721,Grypotyphlops acutus,Beaked Blind Snake,Typhlopidae,Grypotyphlops,132,113,12,11,3,2,12,harmless,,other_harmless,,non-venomous family/genus
+1031591,Boiga thackerayi,Thackeray's cat snake,Colubridae,Boiga,132,93,0,0,0,0,4,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+146081,Dendrelaphis girii,Giri's Bronzeback,Colubridae,Dendrelaphis,125,105,0,0,0,0,5,harmless,,other_harmless,,non-venomous family/genus
+238252,Python bivittatus,Burmese Python,Pythonidae,Python,120,93,0,0,0,0,10,harmless,,other_harmless,,non-venomous family/genus
+146507,Trimeresurus erythrurus,Spot-tailed Pitviper,Viperidae,Trimeresurus,114,71,0,0,2,2,8,dangerous,2,own_class_watch,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+32351,Uropeltis macrolepis,Bombay Earth Snake,Uropeltidae,Uropeltis,110,79,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+106447,Naja kaouthia,Monocellate Cobra,Elapidae,Naja,108,82,0,0,0,0,11,dangerous,1,own_class_watch,,WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1250161,Platyceps plinii,Banded Racer,Colubridae,Platyceps,99,78,5,5,5,5,13,harmless,,other_harmless,,non-venomous family/genus
+30472,Ophiophagus hannah,Northern King Cobra,Elapidae,Ophiophagus,95,72,0,0,6,5,12,dangerous,2,own_class_watch,,WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+114814,Uropeltis phipsonii,Phipson's Shieldtail,Uropeltidae,Uropeltis,94,53,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1439467,Dendrelaphis proarchos,Eastern bronzeback tree snake,Colubridae,Dendrelaphis,94,66,0,0,0,0,6,harmless,,other_harmless,,non-venomous family/genus
+26770,Enhydris enhydris,Rainbow Mud Snake,Homalopsidae,Enhydris,92,75,0,0,4,2,8,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+26685,Dendrelaphis grandoculis,Large-eyed bronzeback,Colubridae,Dendrelaphis,91,73,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+1337912,Rhabdophis helleri,Heller's Red-necked Keelback,Colubridae,Rhabdophis,91,68,0,0,0,0,9,dangerous,,own_class_watch,UNCERTAIN: rear-fanged keelback; R. subminiatus has caused severe/fatal bites in Asia; no WHO category,Reptile Database; case reports (verify)
+30235,Coelognathus radiatus,Copperhead Rat Snake,Colubridae,Coelognathus,90,72,0,0,0,0,11,harmless,,other_harmless,,non-venomous family/genus
+1629662,Ophiophagus kaalinga,Western Ghats King Cobra,Elapidae,Ophiophagus,85,65,0,0,0,0,4,dangerous,2,own_class_watch,,WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+539400,Boiga flaviviridis,Yellow-green Cat Snake,Colubridae,Boiga,82,49,0,0,15,14,6,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+31061,Gloydius himalayanus,Himalayan Pitviper,Viperidae,Gloydius,79,51,0,0,0,0,3,dangerous,2,own_class_watch,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+28902,Pseudoxenodon macrops,Big-eyed Bamboo Snake,Colubridae,Pseudoxenodon,75,55,0,0,0,0,8,harmless,,other_harmless,,non-venomous family/genus
+30958,Trimeresurus andersonii,Andaman Pitviper,Viperidae,Trimeresurus,74,55,0,0,0,0,1,dangerous,2,own_class_watch,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+31024,Ovophis monticola,Chinese Mountain Pit Viper,Viperidae,Ovophis,69,55,0,0,0,0,7,dangerous,2,own_class_watch,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1304806,Craspedocephalus travancoricus,Travancore Pit Viper,Viperidae,Craspedocephalus,69,35,0,0,0,0,2,dangerous,2,own_class_watch,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+966803,Fowlea tytleri,Andaman Keelback,Colubridae,Fowlea,68,50,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+28999,Psammodynastes pulverulentus,Common Mock Viper,Psammodynastidae,Psammodynastes,65,46,1,1,0,0,9,harmless,,other_harmless,,non-venomous family/genus
+28671,Sibynophis collaris,Collared Black-headed Snake,Colubridae,Sibynophis,64,49,0,0,0,0,8,harmless,,other_harmless,,non-venomous family/genus
+1161473,Ahaetulla sahyadrensis,Sahyadri Hills Whipsnake,Colubridae,Ahaetulla,62,51,0,0,0,0,5,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+68343,Laticauda colubrina,Yellow-lipped Sea Krait,Elapidae,Laticauda,60,48,0,0,0,0,1,dangerous,2,own_class_watch,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+68529,Calliophis melanurus,Slender Coralsnake,Elapidae,Calliophis,60,49,1,1,4,3,7,dangerous,,own_class_watch,"coral snake: potent venom, very few recorded bites; treat as dangerous",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+30972,Trimeresurus septentrionalis,Nepal Pitviper,Viperidae,Trimeresurus,58,40,0,0,0,0,4,dangerous,2,own_class_watch,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+28002,Xylophis perroteti,Perrotet's Mountain Snake,Pareidae,Xylophis,54,36,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+30014,Gerarda prevostiana,Cat-eyed Fishing Snake,Homalopsidae,Gerarda,53,46,0,0,2,2,9,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+1499806,Sahyadriophis uttaraghati,Northern sahyadri keelback,Colubridae,Sahyadriophis,53,48,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+30428,Calliophis bibroni,Bibron's Slender Coralsnake,Elapidae,Calliophis,52,45,0,0,0,0,3,dangerous,,own_class_watch,"coral snake: potent venom, very few recorded bites; treat as dangerous",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+99180,Dendrelaphis andamanensis,Andaman Bronzeback,Colubridae,Dendrelaphis,52,43,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+797715,Lycodon nympha,Vellore Bridal Snake,Colubridae,Lycodon,52,47,6,5,1,1,8,harmless,,other_harmless,,non-venomous family/genus
+30195,Ahaetulla dispar,Günther's Vine Snake,Colubridae,Ahaetulla,49,40,0,0,0,0,2,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+107470,Oligodon albocinctus,Light-barred Kukri Snake,Colubridae,Oligodon,48,34,0,0,0,0,9,harmless,,other_harmless,,non-venomous family/genus
+539931,Lycodon hypsirhinoides,Andaman Wolf Snake,Colubridae,Lycodon,48,32,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+99181,Dendrelaphis ashoki,Ashok's Bronzeback,Colubridae,Dendrelaphis,47,40,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+28870,Ptyas korros,Indo-Chinese Rat Snake,Colubridae,Ptyas,45,35,0,0,0,0,6,harmless,,other_harmless,,non-venomous family/genus
+29567,Lycodon jara,Yellow-speckled Wolfsnake,Colubridae,Lycodon,45,33,0,0,0,0,8,harmless,,other_harmless,,non-venomous family/genus
+1129098,Trimeresurus salazar,Salazar's Pit Viper,Viperidae,Trimeresurus,45,36,0,0,0,0,10,dangerous,2,own_class_watch,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+539982,Melanophidium khairei,Khaire's black earth snake,Uropeltidae,Melanophidium,44,36,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+32401,Melanophidium wynaudense,Indian Black Earth Snake,Uropeltidae,Melanophidium,43,33,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+558882,Elaphe hodgsonii,Himalayan Trinket,Colubridae,Elaphe,42,38,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+104886,Lycodon flavicollis,Yellow-collared Wolf Snake,Colubridae,Lycodon,39,26,9,7,1,1,5,harmless,,other_harmless,,non-venomous family/genus
+200386,Hydrophis curtus,Spine-bellied Sea Snake,Elapidae,Hydrophis,39,31,0,0,1,1,5,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+27678,Boiga multomaculata,Many-spotted Cat Snake,Colubridae,Boiga,38,16,0,0,0,0,5,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+29275,Oligodon affinis,Malabar Brown Kukri Snake,Colubridae,Oligodon,38,36,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+30441,Bungarus niger,Greater Black Krait,Elapidae,Bungarus,38,31,0,0,0,0,8,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+32370,Uropeltis ellioti,Elliot's Earth Snake,Uropeltidae,Uropeltis,38,31,0,0,7,5,8,harmless,,other_harmless,,non-venomous family/genus
+30240,Oreocryptophis porphyraceus,Red Mountain Ratsnake,Colubridae,Oreocryptophis,37,28,0,0,0,0,8,harmless,,other_harmless,,non-venomous family/genus
+27104,Platyceps ventromaculatus,Glossy-bellied Racer,Colubridae,Platyceps,36,29,0,0,0,0,4,harmless,,other_harmless,,non-venomous family/genus
+318676,Dieurostus dussumieri,Kerala Mud Snake,Homalopsidae,Dieurostus,36,30,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+601695,Rhabdops aquaticus,Water Rhabdops,Colubridae,Rhabdops,36,31,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+28840,Rhabdophis himalayanus,Orange-collared Keelback,Colubridae,Rhabdophis,35,34,0,0,0,0,6,dangerous,,other_dangerous,UNCERTAIN: rear-fanged keelback; R. subminiatus has caused severe/fatal bites in Asia; no WHO category,Reptile Database; case reports (verify)
+540304,Uropeltis ocellata,Nilgiri Uropeltis,Uropeltidae,Uropeltis,35,19,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+558881,Elaphe cantoris,Eastern Trinket Snake,Colubridae,Elaphe,35,26,0,0,0,0,5,harmless,,other_harmless,,non-venomous family/genus
+27697,Boiga cyanea,Green Cat Snake,Colubridae,Boiga,34,31,0,0,0,0,7,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+146398,Ptyas nigromarginata,Green Rat Snake,Colubridae,Ptyas,34,28,0,0,0,0,5,harmless,,other_harmless,,non-venomous family/genus
+540107,Platyceps gracilis,Graceful Racer,Colubridae,Platyceps,34,29,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+26182,Acrochordus granulatus,Little File Snake,Acrochordidae,Acrochordus,33,21,0,0,0,0,4,harmless,,other_harmless,,non-venomous family/genus
+539829,Herpetoreas platyceps,Himalayan Keelback,Colubridae,Herpetoreas,33,25,0,0,0,0,4,harmless,,other_harmless,,non-venomous family/genus
+1718790,Gongylosoma calamaria,Calamaria Reed Snake,Colubridae,Gongylosoma,33,26,0,0,5,5,4,harmless,,other_harmless,,non-venomous family/genus
+32396,Platyplectrurus madurensis,Madurai Shieldtail,Uropeltidae,Platyplectrurus,32,22,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+27674,Boiga multifasciata,Many-banded Cat Snake,Colubridae,Boiga,31,27,0,0,0,0,2,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+30419,Sinomicrurus macclellandi,MacClelland’s Coral Snake,Elapidae,Sinomicrurus,31,22,0,0,0,0,6,dangerous,,other_dangerous,"coral snake: potent venom, very few recorded bites; treat as dangerous",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+35223,Hydrophis cyanocinctus,Annulated Sea Snake,Elapidae,Hydrophis,31,28,0,0,0,0,6,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+28824,Rhabdops olivaceus,Olive Trapezoid Snake,Colubridae,Rhabdops,30,25,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+29136,Pareas monticola,Common Slug Snake,Pareidae,Pareas,30,25,0,0,0,0,7,harmless,,other_harmless,,non-venomous family/genus
+30453,Bungarus andamanensis,Andaman Krait,Elapidae,Bungarus,29,19,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+32391,Plectrurus perroteti,Nilgiri Burrowing Snake,Uropeltidae,Plectrurus,29,23,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1129105,Rhinophis melanoleucus,Bicoloured shieldtail,Uropeltidae,Rhinophis,29,19,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+27661,Boiga siamensis,Eyed Cat Snake,Colubridae,Boiga,28,22,0,0,0,0,5,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+558955,Uropeltis ceylanica,Kerala Shieldtail,Uropeltidae,Uropeltis,26,19,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+27709,Boiga andamanensis,Andaman Cat Snake,Colubridae,Boiga,25,21,0,0,0,0,1,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+540106,Platyceps bholanathi,Sharma's Racer,Colubridae,Platyceps,25,24,8,8,6,5,4,harmless,,other_harmless,,non-venomous family/genus
+606422,Ahaetulla anomala,Variable Coloured Vine Snake,Colubridae,Ahaetulla,24,20,0,0,1,1,4,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+35164,Hydrophis platurus,Yellow-bellied Sea Snake,Elapidae,Hydrophis,22,21,0,0,1,1,7,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+539938,Lycodon septentrionalis,Northern Large-toothed Snake,Colubridae,Lycodon,22,20,0,0,0,0,4,harmless,,other_harmless,,non-venomous family/genus
+1367321,Uropeltis jerdoni,,Uropeltidae,Uropeltis,22,19,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+112854,Spalerosophis atriceps,Black-headed Royal Snake,Colubridae,Spalerosophis,21,17,0,0,0,0,6,harmless,,other_harmless,,non-venomous family/genus
+539717,Ferania sieboldii,Siebold's Water Snake,Homalopsidae,Ferania,21,18,0,0,0,0,5,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+738068,Boiga westermanni,Indian Egg-eater,Colubridae,Boiga,21,19,0,0,0,0,5,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+110068,Trimeresurus popeiorum,Pope’s Tree Viper,Viperidae,Trimeresurus,20,20,0,0,0,0,5,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+539366,Argyrophis diardii,Diard's Blindsnake,Typhlopidae,Argyrophis,20,15,0,0,0,0,5,harmless,,other_harmless,,non-venomous family/genus
+1161402,Rhinophis karinthandani,Karinthandan's shield tail,Uropeltidae,Rhinophis,20,18,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+115177,Xylophis captaini,Captain’s Wood Snake,Pareidae,Xylophis,19,18,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+28978,Psammophis longifrons,Long Sand Racer,Psammophiidae,Psammophis,18,16,0,0,2,2,6,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+27222,Chrysopelea taprobanica,Sri Lankan Flying Snake,Colubridae,Chrysopelea,17,13,0,0,9,5,3,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+29579,Lycodon zawi,Zaw's Wolf Snake,Colubridae,Lycodon,17,16,0,0,0,0,6,harmless,,other_harmless,,non-venomous family/genus
+30998,Protobothrops jerdonii,Jerdon's Pitviper,Viperidae,Protobothrops,17,16,0,0,0,0,3,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+965927,Ahaetulla laudankia,Laudankia Vine Snake,Colubridae,Ahaetulla,17,11,0,0,3,3,5,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+27691,Boiga dightoni,Pirmad Cat Snake,Colubridae,Boiga,16,15,0,0,0,0,2,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+1439533,Ahaetulla flavescens,Yellow Whip Snake,Colubridae,Ahaetulla,16,10,0,0,0,0,6,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+28668,Sibynophis sagittarius,Cantor’s black-headed snake,Colubridae,Sibynophis,15,15,0,0,0,0,7,harmless,,other_harmless,,non-venomous family/genus
+30960,Trimeresurus medoensis,Green Bamboo Leaf Pit Viper,Viperidae,Trimeresurus,15,14,0,0,0,0,3,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+32366,Uropeltis myhendrae,Boulenger's Earth Snake,Uropeltidae,Uropeltis,15,12,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+1304728,Rhabdophis bindi,Bindee keelback,Colubridae,Rhabdophis,15,10,0,0,0,0,2,dangerous,,other_dangerous,UNCERTAIN: rear-fanged keelback; R. subminiatus has caused severe/fatal bites in Asia; no WHO category,Reptile Database; case reports (verify)
+30452,Bungarus bungaroides,Northeastern Hill Krait,Elapidae,Bungarus,14,13,0,0,0,0,5,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+35211,Hydrophis spiralis,Yellow Sea Snake,Elapidae,Hydrophis,14,14,0,0,4,4,5,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+28841,Rhabdophis leonardi,Leonard's Keelback,Colubridae,Rhabdophis,13,11,0,0,0,0,3,dangerous,,other_dangerous,UNCERTAIN: rear-fanged keelback; R. subminiatus has caused severe/fatal bites in Asia; no WHO category,Reptile Database; case reports (verify)
+28979,Psammophis leithii,Pakistan Sand Racer,Psammophiidae,Psammophis,13,10,0,0,0,0,3,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+29267,Oligodon cinereus,Black Cross-barred Kukri Snake,Colubridae,Oligodon,13,8,0,0,0,0,4,harmless,,other_harmless,,non-venomous family/genus
+30192,Ahaetulla perroteti,Western Ghats Bronzeback,Colubridae,Ahaetulla,13,10,0,0,0,0,2,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+1304807,Craspedocephalus peltopelor,Southern Large-scaled pit viper,Viperidae,Craspedocephalus,13,12,0,0,0,0,2,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+29488,Lytorhynchus paradoxus,Sind Longnose Sand Snake,Colubridae,Lytorhynchus,12,7,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+30437,Bungarus sindanus,Sind Krait,Elapidae,Bungarus,12,12,0,0,0,0,4,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+797602,Boiga gocool,Arrowback Tree Snake,Colubridae,Boiga,12,10,0,0,0,0,5,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+28966,Psammophis schokari,Forskal Sand Snake,Psammophiidae,Psammophis,11,11,0,0,0,0,1,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+32402,Melanophidium punctatum,Beddome's Black Earth Snake,Uropeltidae,Melanophidium,11,9,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+540306,Uropeltis shorttii,Shevaroy Hills earth snake,Uropeltidae,Uropeltis,11,10,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1250162,Platyceps josephi,Joseph's Racer,Colubridae,Platyceps,11,9,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+1366918,Wallophis brachyura,Indian Smooth Snake,Colubridae,Wallophis,11,8,1,1,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+1545776,Pseudoindotyphlops porrectus,Slender Worm Snake,Typhlopidae,Pseudoindotyphlops,11,9,4,3,0,0,5,harmless,,other_harmless,,non-venomous family/genus
+27644,Boiga quincunciata,,Colubridae,Boiga,10,10,0,0,0,0,4,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+28989,Psammophis condanarus,Condanarous Sandsnake,Psammophiidae,Psammophis,10,9,0,0,1,1,6,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+29214,Oligodon venustus,Jerdon's Kukri Snake,Colubridae,Oligodon,10,10,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+29217,Oligodon travancoricus,Travancore Kukri Snake,Colubridae,Oligodon,10,9,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+32403,Melanophidium bilineatum,Two-lined Black Earth Snake,Uropeltidae,Melanophidium,10,9,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+35224,Hydrophis caerulescens,Dwarf Sea Snake,Elapidae,Hydrophis,10,8,0,0,0,0,3,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+558884,Elaphe taeniura,Beauty Ratsnake,Colubridae,Elaphe,10,8,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+26694,Dendrelaphis cyanochloris,Blue Bronzeback,Colubridae,Dendrelaphis,9,8,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+95865,Boiga wallachi,Nicobar Cat Snake,Colubridae,Boiga,9,7,0,0,0,0,1,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+539773,Hebius clerki,Yunnan keelback,Colubridae,Hebius,9,8,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+29566,Lycodon flavomaculatus,Yellow-spotted Wolf Snake,Colubridae,Lycodon,8,7,1,1,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+29992,Gonyosoma oxycephalum,Red-tailed Green Ratsnake,Colubridae,Gonyosoma,8,8,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+31025,Ovophis zayuensis,Zayuan Mountain Pitviper,Viperidae,Ovophis,8,4,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+200186,Calliophis castoe,Castoe's Coralsnake,Elapidae,Calliophis,8,6,0,0,0,0,2,dangerous,,other_dangerous,"coral snake: potent venom, very few recorded bites; treat as dangerous",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+539840,Hypsiscopus plumbeus,Rice Paddy Snake,Homalopsidae,Hypsiscopus,8,7,0,0,0,0,1,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+540301,Uropeltis maculata,Spotted Earth Snake,Uropeltidae,Uropeltis,8,8,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+1127945,Herpetoreas xenura,Wall's Keelback,Colubridae,Herpetoreas,8,8,0,0,0,0,4,harmless,,other_harmless,,non-venomous family/genus
+1499807,Boiga stoliczkae,Stoliczka's Asian Cat Snake,Colubridae,Boiga,8,7,0,0,0,0,3,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+26687,Dendrelaphis humayuni,Tiwar's Bronzeback,Colubridae,Dendrelaphis,7,5,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+29569,Lycodon fasciatus,Banded Wolf Snake,Colubridae,Lycodon,7,6,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+30268,Coelognathus flavolineatus,Black Copper Rat Snake,Colubridae,Coelognathus,7,7,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+30445,Bungarus lividus,Lesser Black Krait,Elapidae,Bungarus,7,7,0,0,0,0,3,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+32382,Rhinophis sanguineus,Salty Earth Snake,Uropeltidae,Rhinophis,7,5,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+491869,Malayopython reticulatus,Reticulated Python,Pythonidae,Malayopython,7,7,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+539756,Gonyosoma prasinum,Green Bush Rat Snake,Colubridae,Gonyosoma,7,6,0,0,0,0,5,harmless,,other_harmless,,non-venomous family/genus
+540109,Platyceps ladacensis,Ladakh Cliff Racer,Colubridae,Platyceps,7,7,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+738149,Uropeltis bhupathyi,Bhupathy’s shieldtail,Uropeltidae,Uropeltis,7,7,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1473451,Lycodon bicolor,Mackinnon's Wolf Snake,Colubridae,Lycodon,7,7,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+1633086,Uropeltis caudomaculata,Tailspot Uropeltis,Uropeltidae,Uropeltis,7,6,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+30996,Protobothrops mucrosquamatus,Brown spotted pitviper,Viperidae,Protobothrops,6,6,0,0,0,0,3,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+114812,Uropeltis bicatenata,Bicatenate Uropeltis,Uropeltidae,Uropeltis,6,4,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+966802,Fowlea schnurrenbergeri,Bar-necked Keelback,Colubridae,Fowlea,6,4,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1119871,Xylophis mosaicus,Anamalai Wood Snake,Pareidae,Xylophis,6,5,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+1161436,Lycodon deccanensis,Deccan Wolf Snake,Colubridae,Lycodon,6,6,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1304711,Craspedocephalus strigatus,Horseshoe Pitviper,Viperidae,Craspedocephalus,6,6,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1691436,Oligodon violaceus,Coral kukri snake,Colubridae,Oligodon,6,6,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+26712,Dendrelaphis bifrenalis,Boulenger's Bronzeback,Colubridae,Dendrelaphis,5,5,0,0,2,2,3,harmless,,other_harmless,,non-venomous family/genus
+28298,Trachischium guentheri,Coral-bellied Wormsnake,Colubridae,Trachischium,5,5,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+29271,Oligodon brevicauda,Shorthead Kukri Snake,Colubridae,Oligodon,5,5,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+539754,Gonyosoma frenatum,Rein Snake,Colubridae,Gonyosoma,5,5,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+539930,Lycodon gammiei,Gammie's Wolf Snake,Colubridae,Lycodon,5,5,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+540322,Wallaceophis gujaratensis,Wallace's striped snake,Colubridae,Wallaceophis,5,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+558957,Uropeltis rubromaculata,Red-spotted Shieldtail,Uropeltidae,Uropeltis,5,4,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+1161405,Pareas andersonii,,Pareidae,Pareas,5,4,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+1304716,Stoliczkia vanhnuailianai,Lushai Hills Dragon Snake,Xenodermidae,Stoliczkia,5,3,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+27072,Platyceps rhodorachis,Jan’s Cliff Racer,Colubridae,Platyceps,4,4,0,0,0,0,4,harmless,,other_harmless,,non-venomous family/genus
+28080,Xenochrophis cerasogaster,Painted Keelback,Colubridae,Xenochrophis,4,3,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+29251,Oligodon juglandifer,Walnut Kukri Snake,Colubridae,Oligodon,4,3,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+30483,Naja sagittifera,Andaman Cobra,Elapidae,Naja,4,4,0,0,0,0,1,dangerous,2,other_dangerous,,WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+30997,Protobothrops kaulbacki,Kaulback's Lance-headed Pitviper,Viperidae,Protobothrops,4,3,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+32358,Uropeltis pulneyensis,Indian Earth Snake,Uropeltidae,Uropeltis,4,4,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+32385,Rhinophis fergusonianus,Cardamom Hills Earth Snake,Uropeltidae,Rhinophis,4,4,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+32407,Xenopeltis unicolor,Asian Sunbeam Snake,Xenopeltidae,Xenopeltis,4,4,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+64080,Spalerosophis diadema,Diadem Snake,Colubridae,Spalerosophis,4,4,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+64092,Oligodon cyclurus,North-east Indian Kukri Snake,Colubridae,Oligodon,4,4,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+107473,Oligodon dorsalis,Bengalese Kukri Snake,Colubridae,Oligodon,4,4,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+146078,Dendrelaphis biloreatus,Gore's bronzeback,Colubridae,Dendrelaphis,4,2,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+539784,Hebius khasiensis,Khasi Hills Keelback,Colubridae,Hebius,4,3,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+540302,Uropeltis madurensis,Madurai Shieldtail,Uropeltidae,Uropeltis,4,4,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+558848,Bungarus walli,Wall's Sind Krait,Elapidae,Bungarus,4,3,0,0,0,0,2,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+966801,Fowlea sanctijohannis,St. John's Keelback,Colubridae,Fowlea,4,4,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1129145,Eryx sistanensis,Sistan Sand Boa,Boidae,Eryx,4,4,0,0,0,0,3,harmless,,other_harmless,,non-venomous family/genus
+1161403,Pareas modestus,,Pareidae,Pareas,4,4,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+28638,Spalerosophis arenarius,Red-spotted Royal Snake,Colubridae,Spalerosophis,3,3,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+30089,Fordonia leucobalia,White-bellied Mangrove Snake,Homalopsidae,Fordonia,3,3,0,0,0,0,2,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+30429,Calliophis beddomei,Beddome's Coralsnake,Elapidae,Calliophis,3,3,0,0,0,0,2,dangerous,,other_dangerous,"coral snake: potent venom, very few recorded bites; treat as dangerous",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+35239,Laticauda laticaudata,Blue-lipped Sea Krait,Elapidae,Laticauda,3,3,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+103044,Hydrophis fasciatus,Striped Sea Snake,Elapidae,Hydrophis,3,3,0,0,0,0,2,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+145914,Archelaphe bella,Bella Rat Snake,Colubridae,Archelaphe,3,3,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+318699,Hydrophis viperinus,Viperine Sea Snake,Elapidae,Hydrophis,3,3,0,0,0,0,2,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1161393,Trimeresurus davidi,Car Nicobar Green Pitviper,Viperidae,Trimeresurus,3,3,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1545856,Sinomicrurus gorei,Gore's coral snake,Elapidae,Sinomicrurus,3,2,0,0,0,0,2,dangerous,,other_dangerous,"coral snake: potent venom, very few recorded bites; treat as dangerous",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1648516,Rhinophis siruvaniensis,Siruvani Hills Shieldtail,Uropeltidae,Rhinophis,3,3,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+1666451,Trachischium reticulata,Blyth's Reticulate Snake,Colubridae,Trachischium,3,3,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+28005,Xylophis stenorhynchus,Günther's Mountain Snake,Pareidae,Xylophis,2,2,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+28055,Xenochrophis trianguligerus,Triangle Keelback,Colubridae,Xenochrophis,2,2,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+28299,Trachischium laeve,Olive Oriental Slender Snake,Colubridae,Trachischium,2,2,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+30187,Ahaetulla prasina,Oriental Whipsnake,Colubridae,Ahaetulla,2,2,0,0,0,0,2,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+32371,Uropeltis dindigalensis,Sirumalai Hills Earth Snake,Uropeltidae,Uropeltis,2,2,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+32375,Uropeltis arcticeps,Gunther's Shieldtail,Uropeltidae,Uropeltis,2,2,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+32381,Rhinophis travancoricus,Tamil Nadu Earth Snake,Uropeltidae,Rhinophis,2,2,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+32394,Plectrurus aureus,Kerala Burrowing Snake,Uropeltidae,Plectrurus,2,2,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+32398,Platyplectrurus trilineatus,Three-lined Shieldtail,Uropeltidae,Platyplectrurus,2,2,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+539803,Hebius venningi,Chin Hills Keelback,Colubridae,Hebius,2,2,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+539830,Herpetoreas sieboldii,Sikkim Keelback,Colubridae,Herpetoreas,2,2,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1129184,Smithophis atemporalis,,Colubridae,Smithophis,2,2,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1304808,Craspedocephalus occidentalis,Western bamboo pit viper,Viperidae,Craspedocephalus,2,2,0,0,0,0,2,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1403060,Trimeresurus mayaae,Maya's pit viper,Viperidae,Trimeresurus,2,2,0,0,0,0,2,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1403061,Teretrurus travancoricus,Travancore Earth Snake,Uropeltidae,Teretrurus,2,2,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1403062,Teretrurus hewstoni,Hewston's Earth Snake,Uropeltidae,Teretrurus,2,2,0,0,0,0,2,harmless,,other_harmless,,non-venomous family/genus
+1648243,Xylophis chenkaruppan,Wayanad Narrow-headed Snake,Pareidae,Xylophis,2,2,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1666453,Trachischium hmuifang,Mizoram Ground Snake,Colubridae,Trachischium,2,2,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1695996,Ovophis medogensis,Medog Pitviper,Viperidae,Ovophis,2,2,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+28300,Trachischium monticola,Mountain Worm-eating Snake,Colubridae,Trachischium,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+29213,Oligodon woodmasoni,Andaman Black Kukri Snake,Colubridae,Oligodon,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+29549,Lycodon tiwarii,Tiwari's Wolf Snake,Colubridae,Lycodon,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+30254,Euprepiophis mandarinus,Mandarin Ratsnake,Colubridae,Euprepiophis,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+30485,Naja oxiana,Central Asian Cobra,Elapidae,Naja,1,1,0,0,0,0,1,dangerous,2,other_dangerous,,WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+30964,Trimeresurus labialis,Island Pit Viper,Viperidae,Trimeresurus,1,1,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+30969,Trimeresurus cantori,Cantor's Pit Viper,Viperidae,Trimeresurus,1,1,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+32377,Teretrurus sanguineus,Purple-red Earth Snake,Uropeltidae,Teretrurus,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+35204,Hydrophis ornatus,Ornate Sea Snake,Elapidae,Hydrophis,1,1,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+103045,Hydrophis obscurus,Russell's Sea Snake,Elapidae,Hydrophis,1,1,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+105083,Macrovipera lebetinus,Levantine Viper,Viperidae,Macrovipera,1,1,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+121090,Hydrophis lapemoides,Persian Gulf Sea Snake,Elapidae,Hydrophis,1,1,0,0,1,1,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+146309,Oligodon catenatus,Assam Kukri Snake,Colubridae,Oligodon,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+200397,Hydrophis stokesii,Stokes' Sea Snake,Elapidae,Hydrophis,1,1,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+539747,Gongylosoma scriptum,Common Ring-neck,Colubridae,Gongylosoma,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+540305,Uropeltis rubrolineata,Red-lined Earth Snake,Uropeltidae,Uropeltis,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+717862,Teretrurus rhodogaster,Palni Mountain Burrowing Snake,Uropeltidae,Teretrurus,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+797713,Lycodon gracilis,Scarce Bridal Snake,Colubridae,Lycodon,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1031657,Trachischium apteii,,Colubridae,Trachischium,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1119880,Trimerodytes yunnanensis,Yunnan Keelback Water Snake,Colubridae,Trimerodytes,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1161400,Smithophis arunachalensis,,Colubridae,Smithophis,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1161435,Lycodon zayuensis,Zayu Wolf Snake,Colubridae,Lycodon,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1161472,Ahaetulla travancorica,Travancore Vine Snake,Colubridae,Ahaetulla,1,1,0,0,0,0,1,mild,,other_harmless,"rear-fanged, mild local symptoms only",Reptile Database / Whitaker & Captain 2004
+1250144,Xylophis deepaki,Deepak's Wood Snake,Pareidae,Xylophis,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1474128,Microcephalophis gracilis,Slender Sea Snake,Elapidae,Microcephalophis,1,1,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1474136,Gloydius chambensis,Chamba pit viper,Viperidae,Gloydius,1,1,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1640325,Smithophis leptofasciatus,Narrow-banded Rain Snake,Colubridae,Smithophis,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1641125,Lycodon latifasciatus,East Himalayan Banded Wolf Snake,Colubridae,Lycodon,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1645633,Microcephalophis cantoris,Gunther's Sea Snake,Elapidae,Microcephalophis,1,1,0,0,0,0,1,dangerous,2,other_dangerous,"Cat 2 assigned by genus, verify",WHO SEARO 2016 guidelines (category not verified); Reptile Database family
+1645637,Gongylosoma frenata,Günther's Reed Snake,Colubridae,Gongylosoma,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1661700,Teretrurus albiventer,,Uropeltidae,Teretrurus,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus
+1661704,Teretrurus siruvaniensis,,Uropeltidae,Teretrurus,1,1,0,0,0,0,1,harmless,,other_harmless,,non-venomous family/genus

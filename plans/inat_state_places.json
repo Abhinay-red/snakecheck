@@ -1,0 +1,218 @@
+[
+ {
+  "state": "Andhra Pradesh",
+  "id": 6810,
+  "display": "Andhra Pradesh, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Arunachal Pradesh",
+  "id": 10787,
+  "display": "Arunachal Pradesh, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Assam",
+  "id": 7453,
+  "display": "Assam, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Bihar",
+  "id": 6894,
+  "display": "Bihar, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Chhattisgarh",
+  "id": 7480,
+  "display": "Chhattisgarh, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Goa",
+  "id": 10791,
+  "display": "Goa, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Gujarat",
+  "id": 6682,
+  "display": "Gujarat, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Haryana",
+  "id": 10797,
+  "display": "Haryana, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Himachal Pradesh",
+  "id": 9248,
+  "display": "Himachal Pradesh, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Jharkhand",
+  "id": 7066,
+  "display": "Jharkhand, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Karnataka",
+  "id": 7043,
+  "display": "Karnataka, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Kerala",
+  "id": 9627,
+  "display": "Kerala, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Madhya Pradesh",
+  "id": 7745,
+  "display": "Madhya Pradesh, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Maharashtra",
+  "id": 6683,
+  "display": "Maharashtra, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Manipur",
+  "id": 7461,
+  "display": "Manipur, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Meghalaya",
+  "id": 7471,
+  "display": "Meghalaya, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Mizoram",
+  "id": 10792,
+  "display": "Mizoram, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Nagaland",
+  "id": 7460,
+  "display": "Nagaland, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Odisha",
+  "id": 8907,
+  "display": "Odisha, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Punjab",
+  "id": 7069,
+  "display": "Punjab, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Rajasthan",
+  "id": 7215,
+  "display": "Rajasthan, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Sikkim",
+  "id": 7454,
+  "display": "Sikkim, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Tamil Nadu",
+  "id": 6842,
+  "display": "Tamil Nadu, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Telangana",
+  "id": 96902,
+  "display": "Telangana, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Tripura",
+  "id": 8214,
+  "display": "Tripura, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Uttar Pradesh",
+  "id": 7468,
+  "display": "Uttar Pradesh, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Uttarakhand",
+  "id": 96903,
+  "display": "Uttarakhand, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "West Bengal",
+  "id": 7158,
+  "display": "West Bengal, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Andaman and Nicobar",
+  "id": 13065,
+  "display": "Andaman and Nicobar, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Chandigarh",
+  "id": 10788,
+  "display": "Chandigarh, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Dadra and Nagar Haveli",
+  "id": 10789,
+  "display": "Dadra and Nagar Haveli, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Delhi",
+  "id": 96901,
+  "display": "NCT of Delhi, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Jammu and Kashmir",
+  "id": 9640,
+  "display": "Jammu and Kashmir, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Ladakh",
+  "id": 100614,
+  "display": "Leh (Ladakh), JK, IN",
+  "admin_level": 20
+ },
+ {
+  "state": "Lakshadweep",
+  "id": 10800,
+  "display": "Lakshadweep, IN",
+  "admin_level": 10
+ },
+ {
+  "state": "Puducherry",
+  "id": 13066,
+  "display": "Puducherry, IN",
+  "admin_level": 10
+ }
+]
