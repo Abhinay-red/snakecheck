@@ -19,9 +19,11 @@ SnakeCheck tells you from a photo whether a snake is venomous or not. The plan i
 | `scripts/add_local_images.py` | Adds photos from elsewhere (your own photos, SnakeCLEF, ropes and sticks for `not_a_snake`), by default into the external test set. |
 | `scripts/build_splits.py` | Removes near-duplicate photos, splits by observer, freezes val/test in `manifests/eval_frozen.csv`, and can write `split/class/` folders. |
 | `scripts/zip_dataset.py` | Zips the split folders, manifests and training code into one file to upload to Kaggle (or Colab). |
-| `scripts/train.py` | Two-phase EfficientNetB0 training on the frozen splits (6 classes, class weights from train). Picks the venomous threshold on val, then scores test and test_external once and checks the launch gates. |
-| `scripts/snake_eval.py` | Evaluation: per-class recall, the venomous-vs-not view, threshold choice and launch gates. |
-| `SnakeCheck_Training.ipynb` | Training notebook for Kaggle (also runs on Colab). It uses `train.py` from the dataset zip, so it trains the same way as local runs, and exports INT8 TFLite only if the gates pass on both test sets. The old notebook with its saved outputs is in git history. |
+| `scripts/train.py` | Species-level training in PyTorch + timm (ConvNeXt-Base at 384 px by default, 2 GPUs, focal loss, class-balanced sampling). Classes are the folders in `train/` (about 60). Picks the best epoch by val macro recall, picks the dangerous and "can't tell" thresholds on val, then scores test and test_external (Telangana, with and without the location prior) once. |
+| `scripts/species_eval.py` | Class risk lookup, Telangana location prior, the decision rule (dangerous / harmless / not a snake / can't tell) and all metrics: macro recall, top-1/3, venomous and harmless recall, Big Four species recall, and the old 6-class view for comparing with run 1. |
+| `plans/` | `species_plan.md` (the 60-class plan), `venom_risk.csv` (risk per species), `presence_by_state.csv` (iNaturalist records per species per state, used for the location prior), `india_species.csv`. |
+| `scripts/snake_eval.py` | Evaluation for the old 6-class Keras model (kept for reference). |
+| `SnakeCheck_Training.ipynb` | Kaggle notebook. It gets `train.py` from GitHub (or from the dataset zip if internet is off), checks every class has a known risk before training, trains, and shows the results. |
 | `tests/test_data_pipeline.py` | Offline tests of the data pipeline against a fake iNaturalist. |
 
 ## Building the dataset
@@ -122,31 +124,46 @@ excluded. Run the tests with `python -m pytest tests -q`.
 
 ## Training
 
+The model names the species (about 60 classes: one per common Indian species,
+plus `other_harmless_snake`, `other_dangerous_snake` and `not_a_snake`), and
+venom risk is looked up from the species, as in Bolon et al. 2022. See
+`plans/species_plan.md`.
+
 **On Kaggle** (the notebook is `SnakeCheck_Training.ipynb` in this repo):
 
-1. On your computer, after downloading and freezing the data:
+1. On your computer, after downloading the data:
    `python scripts/build_splits.py --materialize data/splits`, then
-   `python scripts/zip_dataset.py`. This makes `data/snakecheck_data.zip`
-   with the images, the manifests and the training code.
-2. On kaggle.com: **Datasets > New Dataset**, upload the zip, give it a name
-   (for example `snakecheck-data`) and keep it private. Kaggle unzips it.
-   Next time, use **New Version** on the same dataset instead.
-3. **Code > New Notebook > File > Import Notebook**, and pick
+   `python scripts/zip_dataset.py`.
+2. On kaggle.com: **Datasets > New Dataset** (or **New Version** of the existing
+   one), upload `data/snakecheck_data.zip`, keep it private. Kaggle unzips it.
+3. **Code > New Notebook > File > Import Notebook**, pick
    `SnakeCheck_Training.ipynb` (download it from GitHub first).
-4. In the notebook's right panel: **Add Input** > your dataset, and
-   **Settings > Accelerator > GPU T4 x2** (or P100). Internet can stay off.
-5. **Save Version > Save & Run All (Commit)**. This keeps running if you close
-   the tab. When it is done, open the version's **Output** tab and download
-   `snakecheck_run.zip` (model, TFLite, `config.json`, `metrics.json`,
-   confusion matrices).
+4. Right panel: **Add Input** > your dataset, **Settings > Accelerator > GPU T4 x2**,
+   and **Internet on** (for the pretrained weights and the code).
+5. Optional: set `QUICK_CHECK = True` and **Run All** once (about 10 minutes).
+6. **Save Version > Save & Run All (Commit)**. A full run takes about 3 to 5 hours
+   and keeps going if you close the tab. Download `snakecheck_run.zip` from the
+   version's **Output** tab.
 
-**On Colab**: upload the same zip to `My Drive/snakecheck/data.zip`, set the
-runtime to T4 GPU and run all. Outputs go to `My Drive/snakecheck/models/`.
+**Locally**: `pip install -r requirements-train.txt`, then
+`python scripts/train.py --data_dir data/splits`. A quick check on CPU:
+`python scripts/train.py --backbone resnet18 --no_pretrained --img_size 96 --epochs 2 --warm_epochs 1 --limit_per_class 10`.
 
-**Locally**: `pip install -r requirements-train.txt`, then `python scripts/train.py`.
+**How a photo is judged** (`scripts/species_eval.py`):
 
-Every run saves `config.json` (classes, and the venomous threshold the app
-must use) and `metrics.json` for val, test and test_external.
+1. Optional location prior. Species with no record in the state are
+   down-weighted (harmless x0.05, dangerous only x0.5, never removed). By default
+   it only re-ranks species inside a risk group, so the dangerous call is not changed.
+2. P(dangerous) = sum of the dangerous classes. "Dangerous" if it is above a
+   threshold picked on val to catch 95% of dangerous snakes.
+3. Otherwise "harmless snake" or "not a snake", but only if that group is
+   likely enough; if not, "can't tell, treat it as dangerous". That threshold is
+   picked on val so that 97% of dangerous snakes end up as dangerous or can't tell.
+
+**Targets** (on test and test_external): venomous recall >= 0.95 (can't tell
+counts as caught), each Big Four species recall >= 0.80, harmless snake recall
+>= 0.85. Every run saves `best.pt`, `model_card.json` (classes, risks,
+thresholds, prior weights), `metrics.json`, `history.csv` and confusion matrices.
 
 ## Status
 
@@ -166,4 +183,6 @@ Results from the last run, from the notebook outputs:
 - [ ] Train and evaluate on the new held-out test sets. The old notebook evaluated on the full dataset (and used it as validation data during training), so the old numbers are optimistic.
 - [x] Threshold now picked on val to catch at least 95% of venomous snakes (sum of the venomous class probabilities).
 - [x] `requirements-train.txt` for local training (`requirements-data.txt` covers the data scripts).
-- [ ] Export TFLite once the gates pass, then build the mobile app.
+- [x] Species-level training (about 60 classes, ConvNeXt-Base at 384 px, focal loss, location prior, can't tell).
+- [ ] Download the 57-species data, then train on Kaggle and check the targets on Telangana.
+- [ ] Phone model (distilled from the big one) and the app: on hold.

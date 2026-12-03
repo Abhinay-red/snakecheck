@@ -5,7 +5,8 @@ Run build_splits.py --materialize data/splits first. The zip holds
 
     train/ val/ test/ test_external/   <class>/<image>
     manifests/                         eval_frozen.csv, splits.csv, split_report.md
-    code/                              train.py, snake_eval.py, config/dataset.yaml
+    code/                              train.py, species_eval.py, dataset.yaml,
+                                       venom_risk.csv, presence_by_state.csv
 
 The training code is inside the zip so the notebook works on Kaggle with
 internet turned off, and so every dataset version carries the exact code and
@@ -24,7 +25,8 @@ from data_common import Paths
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
-CODE = ["scripts/train.py", "scripts/snake_eval.py"]
+CODE = ["scripts/train.py", "scripts/species_eval.py", "scripts/snake_eval.py",
+       "plans/venom_risk.csv", "plans/presence_by_state.csv"]
 
 
 def main():
@@ -44,12 +46,13 @@ def main():
     with zipfile.ZipFile(a.out, "w", zipfile.ZIP_STORED) as zf:   # JPEGs do not compress further
         for f in files:
             zf.write(f, arcname=f.relative_to(a.splits).as_posix())
-        for m in ("eval_frozen.csv", "splits.csv", "split_report.md", "catalog.csv"):   # catalog: species per image
+        for m in ("eval_frozen.csv", "splits.csv", "split_report.md", "catalog.csv", "classes.csv"):
             p = paths.manifests / m
             if p.exists():
                 zf.write(p, arcname=f"manifests/{m}")
         for c in CODE:
-            zf.write(ROOT / c, arcname=f"code/{Path(c).name}")
+            if (ROOT / c).exists():
+                zf.write(ROOT / c, arcname=f"code/{Path(c).name}")
         zf.write(paths.config, arcname="code/dataset.yaml")
     print(f"Wrote {a.out} ({a.out.stat().st_size / 1e6:.1f} MB, {len(files)} images)")
     print("Kaggle: upload it as a new dataset (or a new version of it). Colab: My Drive/snakecheck/data.zip.")
