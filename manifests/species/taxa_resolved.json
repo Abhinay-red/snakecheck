@@ -1,0 +1,429 @@
+{
+  "exclude_places": {
+    "external_test": [],
+    "main": [
+      {
+        "id": 96902,
+        "name": "Telangana, IN"
+      }
+    ]
+  },
+  "places": {
+    "external_test": [
+      {
+        "id": 96902,
+        "name": "Telangana, IN"
+      }
+    ],
+    "main": [
+      {
+        "id": 6681,
+        "name": "India"
+      }
+    ]
+  },
+  "taxa": {
+    "Agamidae": {
+      "id": 31096,
+      "name": "Agamidae",
+      "observations_count": 312671,
+      "rank": "family"
+    },
+    "Ahaetulla borealis": {
+      "id": 1161478,
+      "name": "Ahaetulla borealis",
+      "observations_count": 730,
+      "rank": "species"
+    },
+    "Ahaetulla farnsworthi": {
+      "id": 1161477,
+      "name": "Ahaetulla farnsworthi",
+      "observations_count": 442,
+      "rank": "species"
+    },
+    "Ahaetulla malabarica": {
+      "id": 1161475,
+      "name": "Ahaetulla malabarica",
+      "observations_count": 219,
+      "rank": "species"
+    },
+    "Ahaetulla oxyrhynca": {
+      "id": 1161474,
+      "name": "Ahaetulla oxyrhynca",
+      "observations_count": 797,
+      "rank": "species"
+    },
+    "Amphiesma stolatum": {
+      "id": 29832,
+      "name": "Amphiesma stolatum",
+      "observations_count": 2610,
+      "rank": "species"
+    },
+    "Anguilliformes": {
+      "id": 47314,
+      "name": "Anguilliformes",
+      "observations_count": 95812,
+      "rank": "order"
+    },
+    "Atretium schistosum": {
+      "id": 27965,
+      "name": "Atretium schistosum",
+      "observations_count": 267,
+      "rank": "species"
+    },
+    "Boiga beddomei": {
+      "id": 200842,
+      "name": "Boiga beddomei",
+      "observations_count": 198,
+      "rank": "species"
+    },
+    "Boiga forsteni": {
+      "id": 27689,
+      "name": "Boiga forsteni",
+      "observations_count": 315,
+      "rank": "species"
+    },
+    "Boiga nuchalis": {
+      "id": 27659,
+      "name": "Boiga nuchalis",
+      "observations_count": 206,
+      "rank": "species"
+    },
+    "Boiga trigonata": {
+      "id": 27650,
+      "name": "Boiga trigonata",
+      "observations_count": 452,
+      "rank": "species"
+    },
+    "Bungarus caeruleus": {
+      "id": 96224,
+      "name": "Bungarus caeruleus",
+      "observations_count": 1044,
+      "rank": "species"
+    },
+    "Bungarus fasciatus": {
+      "id": 30448,
+      "name": "Bungarus fasciatus",
+      "observations_count": 1183,
+      "rank": "species"
+    },
+    "Calliophis bibroni": {
+      "id": 30428,
+      "name": "Calliophis bibroni",
+      "observations_count": 59,
+      "rank": "species"
+    },
+    "Calliophis melanurus": {
+      "id": 68529,
+      "name": "Calliophis melanurus",
+      "observations_count": 76,
+      "rank": "species"
+    },
+    "Calliophis nigrescens": {
+      "id": 30431,
+      "name": "Calliophis nigrescens",
+      "observations_count": 164,
+      "rank": "species"
+    },
+    "Chrysopelea ornata": {
+      "id": 27207,
+      "name": "Chrysopelea ornata",
+      "observations_count": 3152,
+      "rank": "species"
+    },
+    "Coelognathus helena": {
+      "id": 30264,
+      "name": "Coelognathus helena",
+      "observations_count": 1259,
+      "rank": "species"
+    },
+    "Craspedocephalus anamallensis": {
+      "id": 1304809,
+      "name": "Craspedocephalus anamallensis",
+      "observations_count": 190,
+      "rank": "species"
+    },
+    "Craspedocephalus gramineus": {
+      "id": 1304706,
+      "name": "Craspedocephalus gramineus",
+      "observations_count": 1102,
+      "rank": "species"
+    },
+    "Craspedocephalus macrolepis": {
+      "id": 1304707,
+      "name": "Craspedocephalus macrolepis",
+      "observations_count": 154,
+      "rank": "species"
+    },
+    "Craspedocephalus malabaricus": {
+      "id": 1304708,
+      "name": "Craspedocephalus malabaricus",
+      "observations_count": 1786,
+      "rank": "species"
+    },
+    "Craspedocephalus travancoricus": {
+      "id": 1304806,
+      "name": "Craspedocephalus travancoricus",
+      "observations_count": 71,
+      "rank": "species"
+    },
+    "Crassiclitellata": {
+      "id": 152943,
+      "name": "Crassiclitellata",
+      "observations_count": 189072,
+      "rank": "order"
+    },
+    "Daboia russelii": {
+      "id": 30687,
+      "name": "Daboia russelii",
+      "observations_count": 1629,
+      "rank": "species"
+    },
+    "Dendrelaphis chairecacos": {
+      "id": 539608,
+      "name": "Dendrelaphis chairecacos",
+      "observations_count": 208,
+      "rank": "species"
+    },
+    "Dendrelaphis tristis": {
+      "id": 26654,
+      "name": "Dendrelaphis tristis",
+      "observations_count": 1180,
+      "rank": "species"
+    },
+    "Echis carinatus": {
+      "id": 31079,
+      "name": "Echis carinatus",
+      "observations_count": 1443,
+      "rank": "species"
+    },
+    "Elapidae": {
+      "id": 30403,
+      "name": "Elapidae",
+      "observations_count": 103397,
+      "rank": "family"
+    },
+    "Eryx conicus": {
+      "id": 32205,
+      "name": "Eryx conicus",
+      "observations_count": 857,
+      "rank": "species"
+    },
+    "Eryx johnii": {
+      "id": 32227,
+      "name": "Eryx johnii",
+      "observations_count": 398,
+      "rank": "species"
+    },
+    "Eryx whitakeri": {
+      "id": 32218,
+      "name": "Eryx whitakeri",
+      "observations_count": 168,
+      "rank": "species"
+    },
+    "Fowlea piscator": {
+      "id": 966799,
+      "name": "Fowlea piscator",
+      "observations_count": 4674,
+      "rank": "species"
+    },
+    "Gloydius himalayanus": {
+      "id": 31061,
+      "name": "Gloydius himalayanus",
+      "observations_count": 95,
+      "rank": "species"
+    },
+    "Gymnophiona": {
+      "id": 27880,
+      "name": "Gymnophiona",
+      "observations_count": 4035,
+      "rank": "order"
+    },
+    "Hydrophis schistosus": {
+      "id": 318698,
+      "name": "Hydrophis schistosus",
+      "observations_count": 277,
+      "rank": "species"
+    },
+    "Hypnale hypnale": {
+      "id": 68530,
+      "name": "Hypnale hypnale",
+      "observations_count": 1045,
+      "rank": "species"
+    },
+    "Indotyphlops braminus": {
+      "id": 539844,
+      "name": "Indotyphlops braminus",
+      "observations_count": 10249,
+      "rank": "species"
+    },
+    "Laticauda colubrina": {
+      "id": 68343,
+      "name": "Laticauda colubrina",
+      "observations_count": 1898,
+      "rank": "species"
+    },
+    "Lycodon aulicus": {
+      "id": 29574,
+      "name": "Lycodon aulicus",
+      "observations_count": 1548,
+      "rank": "species"
+    },
+    "Lycodon fasciolatus": {
+      "id": 1367260,
+      "name": "Lycodon fasciolatus",
+      "observations_count": 549,
+      "rank": "species"
+    },
+    "Lycodon striatus": {
+      "id": 29553,
+      "name": "Lycodon striatus",
+      "observations_count": 296,
+      "rank": "species"
+    },
+    "Lycodon travancoricus": {
+      "id": 29550,
+      "name": "Lycodon travancoricus",
+      "observations_count": 552,
+      "rank": "species"
+    },
+    "Naja kaouthia": {
+      "id": 106447,
+      "name": "Naja kaouthia",
+      "observations_count": 814,
+      "rank": "species"
+    },
+    "Naja naja": {
+      "id": 53492,
+      "name": "Naja naja",
+      "observations_count": 2767,
+      "rank": "species"
+    },
+    "Oligodon arnensis": {
+      "id": 29273,
+      "name": "Oligodon arnensis",
+      "observations_count": 480,
+      "rank": "species"
+    },
+    "Oligodon russelius": {
+      "id": 1367339,
+      "name": "Oligodon russelius",
+      "observations_count": 186,
+      "rank": "species"
+    },
+    "Oligodon taeniolatus": {
+      "id": 64091,
+      "name": "Oligodon taeniolatus",
+      "observations_count": 881,
+      "rank": "species"
+    },
+    "Oligodon tillacki": {
+      "id": 1367338,
+      "name": "Oligodon tillacki",
+      "observations_count": 220,
+      "rank": "species"
+    },
+    "Ophiophagus hannah": {
+      "id": 30472,
+      "name": "Ophiophagus hannah",
+      "observations_count": 677,
+      "rank": "species"
+    },
+    "Ophiophagus kaalinga": {
+      "id": 1629662,
+      "name": "Ophiophagus kaalinga",
+      "observations_count": 103,
+      "rank": "species"
+    },
+    "Ovophis monticola": {
+      "id": 31024,
+      "name": "Ovophis monticola",
+      "observations_count": 197,
+      "rank": "species"
+    },
+    "Ptyas mucosa": {
+      "id": 28868,
+      "name": "Ptyas mucosa",
+      "observations_count": 6035,
+      "rank": "species"
+    },
+    "Python molurus": {
+      "id": 32150,
+      "name": "Python molurus",
+      "observations_count": 1298,
+      "rank": "species"
+    },
+    "Rhabdophis": {
+      "id": 28826,
+      "name": "Rhabdophis",
+      "observations_count": 7746,
+      "rank": "genus"
+    },
+    "Rhabdophis helleri": {
+      "id": 1337912,
+      "name": "Rhabdophis helleri",
+      "observations_count": 1638,
+      "rank": "species"
+    },
+    "Rhabdophis plumbicolor": {
+      "id": 1218631,
+      "name": "Rhabdophis plumbicolor",
+      "observations_count": 425,
+      "rank": "species"
+    },
+    "Sahyadriophis beddomei": {
+      "id": 1499804,
+      "name": "Sahyadriophis beddomei",
+      "observations_count": 393,
+      "rank": "species"
+    },
+    "Scincidae": {
+      "id": 36982,
+      "name": "Scincidae",
+      "observations_count": 466816,
+      "rank": "family"
+    },
+    "Serpentes": {
+      "id": 85553,
+      "name": "Serpentes",
+      "observations_count": 2405894,
+      "rank": "suborder"
+    },
+    "Trimeresurus andersonii": {
+      "id": 30958,
+      "name": "Trimeresurus andersonii",
+      "observations_count": 79,
+      "rank": "species"
+    },
+    "Trimeresurus erythrurus": {
+      "id": 146507,
+      "name": "Trimeresurus erythrurus",
+      "observations_count": 200,
+      "rank": "species"
+    },
+    "Trimeresurus salazar": {
+      "id": 1129098,
+      "name": "Trimeresurus salazar",
+      "observations_count": 54,
+      "rank": "species"
+    },
+    "Trimeresurus septentrionalis": {
+      "id": 30972,
+      "name": "Trimeresurus septentrionalis",
+      "observations_count": 72,
+      "rank": "species"
+    },
+    "Varanidae": {
+      "id": 39392,
+      "name": "Varanidae",
+      "observations_count": 94293,
+      "rank": "family"
+    },
+    "Viperidae": {
+      "id": 30667,
+      "name": "Viperidae",
+      "observations_count": 387698,
+      "rank": "family"
+    }
+  }
+}

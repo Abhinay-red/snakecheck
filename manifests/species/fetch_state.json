@@ -1,0 +1,490 @@
+{
+  "external_test|ahaetulla_borealis|Ahaetulla borealis": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|ahaetulla_farnsworthi|Ahaetulla farnsworthi": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|ahaetulla_malabarica|Ahaetulla malabarica": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|ahaetulla_oxyrhynca|Ahaetulla oxyrhynca": {
+    "exhausted": true,
+    "id_above": 410721993
+  },
+  "external_test|amphiesma_stolatum|Amphiesma stolatum": {
+    "exhausted": true,
+    "id_above": 406547154
+  },
+  "external_test|atretium_schistosum|Atretium schistosum": {
+    "exhausted": true,
+    "id_above": 347768182
+  },
+  "external_test|boiga_beddomei|Boiga beddomei": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|boiga_forsteni|Boiga forsteni": {
+    "exhausted": true,
+    "id_above": 365099436
+  },
+  "external_test|boiga_nuchalis|Boiga nuchalis": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|boiga_trigonata|Boiga trigonata": {
+    "exhausted": true,
+    "id_above": 387108119
+  },
+  "external_test|bungarus_caeruleus|Bungarus caeruleus": {
+    "exhausted": true,
+    "id_above": 414360194
+  },
+  "external_test|bungarus_fasciatus|Bungarus fasciatus": {
+    "exhausted": true,
+    "id_above": 409826375
+  },
+  "external_test|calliophis_bibroni|Calliophis bibroni": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|calliophis_melanurus|Calliophis melanurus": {
+    "exhausted": true,
+    "id_above": 377689389
+  },
+  "external_test|calliophis_nigrescens|Calliophis nigrescens": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|chrysopelea_ornata|Chrysopelea ornata": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|coelognathus_helena|Coelognathus helena": {
+    "exhausted": true,
+    "id_above": 411513346
+  },
+  "external_test|craspedocephalus_anamallensis|Craspedocephalus anamallensis": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|craspedocephalus_gramineus|Craspedocephalus gramineus": {
+    "exhausted": true,
+    "id_above": 396634492
+  },
+  "external_test|craspedocephalus_macrolepis|Craspedocephalus macrolepis": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|craspedocephalus_malabaricus|Craspedocephalus malabaricus": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|craspedocephalus_travancoricus|Craspedocephalus travancoricus": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|daboia_russelii|Daboia russelii": {
+    "exhausted": true,
+    "id_above": 416682359
+  },
+  "external_test|dendrelaphis_chairecacos|Dendrelaphis chairecacos": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|dendrelaphis_tristis|Dendrelaphis tristis": {
+    "exhausted": true,
+    "id_above": 417008661
+  },
+  "external_test|echis_carinatus|Echis carinatus": {
+    "exhausted": true,
+    "id_above": 373845000
+  },
+  "external_test|eryx_conicus|Eryx conicus": {
+    "exhausted": true,
+    "id_above": 404928522
+  },
+  "external_test|eryx_johnii|Eryx johnii": {
+    "exhausted": true,
+    "id_above": 312098800
+  },
+  "external_test|eryx_whitakeri|Eryx whitakeri": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|fowlea_piscator|Fowlea piscator": {
+    "exhausted": true,
+    "id_above": 415065456
+  },
+  "external_test|gloydius_himalayanus|Gloydius himalayanus": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|hydrophis_schistosus|Hydrophis schistosus": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|hypnale_hypnale|Hypnale hypnale": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|indotyphlops_braminus|Indotyphlops braminus": {
+    "exhausted": true,
+    "id_above": 386527371
+  },
+  "external_test|laticauda_colubrina|Laticauda colubrina": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|lycodon_aulicus|Lycodon aulicus": {
+    "exhausted": true,
+    "id_above": 357106725
+  },
+  "external_test|lycodon_fasciolatus|Lycodon fasciolatus": {
+    "exhausted": true,
+    "id_above": 418012750
+  },
+  "external_test|lycodon_striatus|Lycodon striatus": {
+    "exhausted": true,
+    "id_above": 409170029
+  },
+  "external_test|lycodon_travancoricus|Lycodon travancoricus": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|naja_kaouthia|Naja kaouthia": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|naja_naja|Naja naja": {
+    "exhausted": true,
+    "id_above": 410246799
+  },
+  "external_test|oligodon_arnensis|Oligodon arnensis": {
+    "exhausted": true,
+    "id_above": 402742539
+  },
+  "external_test|oligodon_russelius|Oligodon russelius": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|oligodon_taeniolatus|Oligodon taeniolatus": {
+    "exhausted": true,
+    "id_above": 414900087
+  },
+  "external_test|oligodon_tillacki|Oligodon tillacki": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|ophiophagus_hannah|Ophiophagus hannah": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|ophiophagus_kaalinga|Ophiophagus kaalinga": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|other_dangerous_snake|Elapidae": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|other_dangerous_snake|Rhabdophis": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|other_dangerous_snake|Viperidae": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|other_harmless_snake|Serpentes": {
+    "exhausted": true,
+    "id_above": 400410141
+  },
+  "external_test|ovophis_monticola|Ovophis monticola": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|ptyas_mucosa|Ptyas mucosa": {
+    "exhausted": true,
+    "id_above": 412852715
+  },
+  "external_test|python_molurus|Python molurus": {
+    "exhausted": true,
+    "id_above": 411225387
+  },
+  "external_test|rhabdophis_helleri|Rhabdophis helleri": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|rhabdophis_plumbicolor|Rhabdophis plumbicolor": {
+    "exhausted": true,
+    "id_above": 398119340
+  },
+  "external_test|sahyadriophis_beddomei|Sahyadriophis beddomei": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|trimeresurus_andersonii|Trimeresurus andersonii": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|trimeresurus_erythrurus|Trimeresurus erythrurus": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|trimeresurus_salazar|Trimeresurus salazar": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "external_test|trimeresurus_septentrionalis|Trimeresurus septentrionalis": {
+    "exhausted": true,
+    "id_above": 0
+  },
+  "main|ahaetulla_borealis|Ahaetulla borealis": {
+    "exhausted": true,
+    "id_above": 417431514
+  },
+  "main|ahaetulla_farnsworthi|Ahaetulla farnsworthi": {
+    "exhausted": true,
+    "id_above": 417450233
+  },
+  "main|ahaetulla_malabarica|Ahaetulla malabarica": {
+    "exhausted": true,
+    "id_above": 417210432
+  },
+  "main|ahaetulla_oxyrhynca|Ahaetulla oxyrhynca": {
+    "exhausted": true,
+    "id_above": 418200211
+  },
+  "main|amphiesma_stolatum|Amphiesma stolatum": {
+    "exhausted": true,
+    "id_above": 417825710
+  },
+  "main|atretium_schistosum|Atretium schistosum": {
+    "exhausted": true,
+    "id_above": 417887632
+  },
+  "main|boiga_beddomei|Boiga beddomei": {
+    "exhausted": true,
+    "id_above": 417428702
+  },
+  "main|boiga_forsteni|Boiga forsteni": {
+    "exhausted": true,
+    "id_above": 414335687
+  },
+  "main|boiga_nuchalis|Boiga nuchalis": {
+    "exhausted": true,
+    "id_above": 417658353
+  },
+  "main|boiga_trigonata|Boiga trigonata": {
+    "exhausted": true,
+    "id_above": 415584913
+  },
+  "main|bungarus_caeruleus|Bungarus caeruleus": {
+    "exhausted": true,
+    "id_above": 417431432
+  },
+  "main|bungarus_fasciatus|Bungarus fasciatus": {
+    "exhausted": true,
+    "id_above": 414340327
+  },
+  "main|calliophis_bibroni|Calliophis bibroni": {
+    "exhausted": true,
+    "id_above": 416918228
+  },
+  "main|calliophis_melanurus|Calliophis melanurus": {
+    "exhausted": true,
+    "id_above": 402800373
+  },
+  "main|calliophis_nigrescens|Calliophis nigrescens": {
+    "exhausted": true,
+    "id_above": 415231705
+  },
+  "main|chrysopelea_ornata|Chrysopelea ornata": {
+    "exhausted": true,
+    "id_above": 417356056
+  },
+  "main|coelognathus_helena|Coelognathus helena": {
+    "exhausted": true,
+    "id_above": 418230206
+  },
+  "main|craspedocephalus_anamallensis|Craspedocephalus anamallensis": {
+    "exhausted": true,
+    "id_above": 417033753
+  },
+  "main|craspedocephalus_gramineus|Craspedocephalus gramineus": {
+    "exhausted": true,
+    "id_above": 418196842
+  },
+  "main|craspedocephalus_macrolepis|Craspedocephalus macrolepis": {
+    "exhausted": true,
+    "id_above": 413809235
+  },
+  "main|craspedocephalus_malabaricus|Craspedocephalus malabaricus": {
+    "exhausted": true,
+    "id_above": 418296490
+  },
+  "main|craspedocephalus_travancoricus|Craspedocephalus travancoricus": {
+    "exhausted": true,
+    "id_above": 416037261
+  },
+  "main|daboia_russelii|Daboia russelii": {
+    "exhausted": true,
+    "id_above": 418275114
+  },
+  "main|dendrelaphis_chairecacos|Dendrelaphis chairecacos": {
+    "exhausted": true,
+    "id_above": 418193792
+  },
+  "main|dendrelaphis_tristis|Dendrelaphis tristis": {
+    "exhausted": true,
+    "id_above": 417597646
+  },
+  "main|echis_carinatus|Echis carinatus": {
+    "exhausted": true,
+    "id_above": 417431420
+  },
+  "main|eryx_conicus|Eryx conicus": {
+    "exhausted": true,
+    "id_above": 418031004
+  },
+  "main|eryx_johnii|Eryx johnii": {
+    "exhausted": true,
+    "id_above": 412006192
+  },
+  "main|eryx_whitakeri|Eryx whitakeri": {
+    "exhausted": true,
+    "id_above": 418234151
+  },
+  "main|fowlea_piscator|Fowlea piscator": {
+    "exhausted": false,
+    "id_above": 246606194
+  },
+  "main|gloydius_himalayanus|Gloydius himalayanus": {
+    "exhausted": true,
+    "id_above": 413909997
+  },
+  "main|hydrophis_schistosus|Hydrophis schistosus": {
+    "exhausted": true,
+    "id_above": 407801891
+  },
+  "main|hypnale_hypnale|Hypnale hypnale": {
+    "exhausted": true,
+    "id_above": 418093517
+  },
+  "main|indotyphlops_braminus|Indotyphlops braminus": {
+    "exhausted": true,
+    "id_above": 417031888
+  },
+  "main|laticauda_colubrina|Laticauda colubrina": {
+    "exhausted": true,
+    "id_above": 418032045
+  },
+  "main|lycodon_aulicus|Lycodon aulicus": {
+    "exhausted": true,
+    "id_above": 417597725
+  },
+  "main|lycodon_fasciolatus|Lycodon fasciolatus": {
+    "exhausted": true,
+    "id_above": 418200530
+  },
+  "main|lycodon_striatus|Lycodon striatus": {
+    "exhausted": true,
+    "id_above": 418301451
+  },
+  "main|lycodon_travancoricus|Lycodon travancoricus": {
+    "exhausted": true,
+    "id_above": 417428708
+  },
+  "main|naja_kaouthia|Naja kaouthia": {
+    "exhausted": true,
+    "id_above": 414853275
+  },
+  "main|naja_naja|Naja naja": {
+    "exhausted": true,
+    "id_above": 418276295
+  },
+  "main|oligodon_arnensis|Oligodon arnensis": {
+    "exhausted": true,
+    "id_above": 418259965
+  },
+  "main|oligodon_russelius|Oligodon russelius": {
+    "exhausted": true,
+    "id_above": 414153509
+  },
+  "main|oligodon_taeniolatus|Oligodon taeniolatus": {
+    "exhausted": true,
+    "id_above": 417413996
+  },
+  "main|oligodon_tillacki|Oligodon tillacki": {
+    "exhausted": true,
+    "id_above": 415216762
+  },
+  "main|ophiophagus_hannah|Ophiophagus hannah": {
+    "exhausted": true,
+    "id_above": 411717441
+  },
+  "main|ophiophagus_kaalinga|Ophiophagus kaalinga": {
+    "exhausted": true,
+    "id_above": 408513816
+  },
+  "main|other_dangerous_snake|Elapidae": {
+    "exhausted": true,
+    "id_above": 417025093
+  },
+  "main|other_dangerous_snake|Rhabdophis": {
+    "exhausted": true,
+    "id_above": 409816382
+  },
+  "main|other_dangerous_snake|Viperidae": {
+    "exhausted": true,
+    "id_above": 409712365
+  },
+  "main|other_harmless_snake|Serpentes": {
+    "exhausted": false,
+    "id_above": 291395373
+  },
+  "main|ovophis_monticola|Ovophis monticola": {
+    "exhausted": true,
+    "id_above": 408578817
+  },
+  "main|ptyas_mucosa|Ptyas mucosa": {
+    "exhausted": false,
+    "id_above": 293695042
+  },
+  "main|python_molurus|Python molurus": {
+    "exhausted": true,
+    "id_above": 418276730
+  },
+  "main|rhabdophis_helleri|Rhabdophis helleri": {
+    "exhausted": true,
+    "id_above": 408467440
+  },
+  "main|rhabdophis_plumbicolor|Rhabdophis plumbicolor": {
+    "exhausted": true,
+    "id_above": 417878774
+  },
+  "main|sahyadriophis_beddomei|Sahyadriophis beddomei": {
+    "exhausted": true,
+    "id_above": 416917640
+  },
+  "main|trimeresurus_andersonii|Trimeresurus andersonii": {
+    "exhausted": true,
+    "id_above": 416829029
+  },
+  "main|trimeresurus_erythrurus|Trimeresurus erythrurus": {
+    "exhausted": true,
+    "id_above": 418290048
+  },
+  "main|trimeresurus_salazar|Trimeresurus salazar": {
+    "exhausted": true,
+    "id_above": 411754999
+  },
+  "main|trimeresurus_septentrionalis|Trimeresurus septentrionalis": {
+    "exhausted": true,
+    "id_above": 413306642
+  }
+}
