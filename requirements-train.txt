@@ -1,4 +1,6 @@
 -r requirements-data.txt
-tensorflow>=2.15
+# Species-level training (scripts/train.py). Kaggle already has these installed.
+torch>=2.1
+torchvision>=0.16
+timm>=1.0
 matplotlib
-seaborn
