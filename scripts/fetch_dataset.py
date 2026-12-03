@@ -41,7 +41,8 @@ from data_common import (
 def resolve_taxon(client: INatClient, name: str) -> dict:
     data = client.get("taxa", {"q": name, "is_active": "true", "per_page": 30})
     results = data.get("results", [])
-    for t in results:
+    # A species complex can share its name with a species; we want the species.
+    for t in sorted(results, key=lambda t: t.get("rank") == "complex"):
         if t.get("name", "").lower() == name.lower():
             return {"id": t["id"], "name": t["name"], "rank": t.get("rank"),
                     "observations_count": t.get("observations_count")}
@@ -382,6 +383,7 @@ def cmd_status(paths: Paths):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dataset", help="named dataset, e.g. species (default: the 6-class one)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("resolve")
     a = sub.add_parser("add")
@@ -393,7 +395,7 @@ def main(argv=None):
     sub.add_parser("status")
     args = ap.parse_args(argv)
 
-    paths = Paths()
+    paths = Paths.for_dataset(args.dataset)
     cfg = load_config(paths.config)
     client = INatClient(api=cfg["api"], delay_s=cfg["download"]["request_delay_s"])
     if args.cmd == "resolve":

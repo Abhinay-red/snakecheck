@@ -83,7 +83,7 @@ def near_duplicate_pairs(phashes: list[str], max_dist: int, chunk: int = 2048) -
 
 
 def build(cfg: dict, paths: Paths, freeze=False, refreeze=False, force_small=False,
-          train_batches=None, extend_external=False, quiet=False):
+          train_batches=None, extend_external=False, quiet=False, extend_frozen=None):
     scfg = cfg["splits"]
     rows = read_catalog(paths.catalog)
     if not rows:
@@ -144,6 +144,7 @@ def build(cfg: dict, paths: Paths, freeze=False, refreeze=False, force_small=Fal
             rows[i]["group_id"] = gid
 
     # 3. Frozen eval set, or a new assignment ----------------------------------
+    added = []
     if is_frozen:
         missing = set(frozen) - {r["image_id"] for r in rows}
         if missing:
@@ -172,6 +173,8 @@ def build(cfg: dict, paths: Paths, freeze=False, refreeze=False, force_small=Fal
                     r["split"], r["reason"] = "test_external", "added to external test"
                 else:
                     r["split"], r["reason"] = "excluded", "new external data (use --extend-external)"
+        if extend_frozen:
+            added = extend_eval(rows, groups, frozen, scfg, set(extend_frozen))
     else:
         assign_new(rows, groups, scfg)
 
@@ -200,6 +203,12 @@ def build(cfg: dict, paths: Paths, freeze=False, refreeze=False, force_small=Fal
         if not quiet:
             print(f"Froze {len(frows)} eval images -> {paths.eval_frozen}")
 
+    if added or (extend_frozen and extend_external):
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        new = [dict(r, frozen_at=now) for r in rows
+               if r["split"] in EVAL_SPLITS and r["image_id"] not in frozen]
+        write_csv(paths.eval_frozen, frozen_rows + new, FROZEN_FIELDS)
+        print(f"Appended {len(new)} images to {paths.eval_frozen}")
     if is_frozen:
         write_csv(paths.splits, rows, SPLIT_FIELDS)
     report = make_report(rows, classes, is_frozen)
@@ -244,6 +253,54 @@ def assign_new(rows, groups, scfg):
         for i in main:
             if rows[i]["split"] != "excluded":
                 rows[i]["split"], rows[i]["reason"] = target, "sampled by observer group"
+
+
+def extend_eval(rows, groups, frozen, scfg, batches):
+    """Append-only val/test images for classes with too few. Frozen images never move.
+
+    Only images of `batches` can join. A group already in val or test stays there;
+    a group that holds any older training image stays in train; other groups are sampled.
+    """
+    total = Counter(r["class"] for r in rows if r["pool"] == "main" and r["split"] != "excluded")
+    cap = scfg["extend_max_per_class"]
+    need = {s: {c: min(cap, frac * k) for c, k in total.items()}
+            for s, frac in (("val", scfg["val_fraction"]), ("test", scfg["test_fraction"]))}
+    for r in rows:
+        if r["image_id"] in frozen and r["split"] in need and r["class"] in need[r["split"]]:
+            need[r["split"]][r["class"]] -= 1
+    rng = random.Random(scfg["seed"])
+    keys = sorted(groups, key=lambda g: min(rows[i]["image_id"] for i in groups[g]))
+    rng.shuffle(keys)
+    added = []
+
+    def take(members, s):
+        for i in members:
+            rows[i]["split"], rows[i]["reason"] = s, "frozen extension"
+            need[s][rows[i]["class"]] -= 1
+            added.append(i)
+
+    linked, free = [], []
+    for g in keys:
+        fz = {frozen[rows[i]["image_id"]] for i in groups[g] if rows[i]["image_id"] in frozen}
+        (linked if fz else free).append((g, fz))
+    for g, fz in linked:
+        if len(fz) == 1 and fz <= {"val", "test"}:
+            s = next(iter(fz))
+            for i in groups[g]:
+                r = rows[i]
+                if r["batch"] in batches and r["pool"] == "main" and r["split"] == "excluded" \
+                        and r["reason"].startswith("same observer/photo as frozen") and need[s][r["class"]] > 0:
+                    take([i], s)
+    for g, _ in free:
+        live = [i for i in groups[g] if rows[i]["split"] != "excluded"]
+        if not live or any(rows[i]["split"] != "train" or rows[i]["batch"] not in batches for i in live):
+            continue
+        cnt = Counter(rows[i]["class"] for i in live)
+        for s in rng.sample(["val", "test"], 2):
+            if all(k <= need[s][c] + 1 for c, k in cnt.items()) and any(need[s][c] > 0 for c in cnt):
+                take(live, s)
+                break
+    return added
 
 
 def check_no_leak(rows):
@@ -324,10 +381,14 @@ def main(argv=None):
     ap.add_argument("--extend-external", action="store_true", help="add new external photos to test_external")
     ap.add_argument("--train-batches", nargs="+", help="only use these batches for training")
     ap.add_argument("--materialize", type=Path, help="write split/class folders here (hard links)")
+    ap.add_argument("--dataset", help="named dataset, e.g. species (default: the 6-class one)")
+    ap.add_argument("--extend-frozen", nargs="+", metavar="BATCH",
+                    help="append new val/test images from these batches for classes that have too few")
     args = ap.parse_args(argv)
-    paths = Paths()
+    paths = Paths.for_dataset(args.dataset)
     cfg = load_config(paths.config)
-    rows = build(cfg, paths, args.freeze, args.refreeze, args.force_small, args.train_batches, args.extend_external)
+    rows = build(cfg, paths, args.freeze, args.refreeze, args.force_small, args.train_batches, args.extend_external,
+                 extend_frozen=args.extend_frozen)
     if args.materialize:
         if not paths.eval_frozen.exists():
             raise SystemExit("Freeze the eval set first (--freeze).")

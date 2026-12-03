@@ -35,6 +35,13 @@ class Paths:
     manifests: Path = MANIFEST_DIR
     images: Path = IMAGES_DIR
 
+    @classmethod
+    def for_dataset(cls, name: str | None = None) -> "Paths":
+        """Default 6-class dataset, or a named one (config/dataset_<name>.yaml, manifests/<name>/)."""
+        if not name:
+            return cls()
+        return cls(config=CONFIG_PATH.with_name(f"dataset_{name}.yaml"), manifests=MANIFEST_DIR / name)
+
     @property
     def catalog(self) -> Path:
         return self.manifests / "catalog.csv"

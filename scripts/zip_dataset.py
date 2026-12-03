@@ -20,16 +20,20 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
+from data_common import Paths
+
 ROOT = Path(__file__).resolve().parent.parent
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
-CODE = ["scripts/train.py", "scripts/snake_eval.py", "config/dataset.yaml"]
+CODE = ["scripts/train.py", "scripts/snake_eval.py"]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--splits", type=Path, default=ROOT / "data" / "splits")
     ap.add_argument("--out", type=Path, default=ROOT / "data" / "snakecheck_data.zip")
+    ap.add_argument("--dataset", help="named dataset, e.g. species (default: the 6-class one)")
     a = ap.parse_args()
+    paths = Paths.for_dataset(a.dataset)
     if not a.splits.is_dir():
         raise SystemExit(f"{a.splits} not found. Run: python scripts/build_splits.py --materialize {a.splits}")
     files = [f for f in a.splits.rglob("*") if f.suffix.lower() in IMG_EXTS]
@@ -41,11 +45,12 @@ def main():
         for f in files:
             zf.write(f, arcname=f.relative_to(a.splits).as_posix())
         for m in ("eval_frozen.csv", "splits.csv", "split_report.md", "catalog.csv"):   # catalog: species per image
-            p = ROOT / "manifests" / m
+            p = paths.manifests / m
             if p.exists():
                 zf.write(p, arcname=f"manifests/{m}")
         for c in CODE:
             zf.write(ROOT / c, arcname=f"code/{Path(c).name}")
+        zf.write(paths.config, arcname="code/dataset.yaml")
     print(f"Wrote {a.out} ({a.out.stat().st_size / 1e6:.1f} MB, {len(files)} images)")
     print("Kaggle: upload it as a new dataset (or a new version of it). Colab: My Drive/snakecheck/data.zip.")
 
