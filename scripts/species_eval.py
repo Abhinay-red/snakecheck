@@ -463,3 +463,81 @@ def format_report(name: str, m: dict, max_rows: int = 80) -> str:
             flag = "" if v["support"] >= 20 else "  (n<20)"
             out.append(f"{k:<32}{v['risk']:<12}{v['support']:>5}{v['recall']:>8.3f}{v['precision']:>7.3f}{flag}")
     return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Calibration, confusions and the threshold trade-off (run 2)
+# ---------------------------------------------------------------------------
+
+def temperature_scale(probs: np.ndarray, T: float) -> np.ndarray:
+    """Softmax(logits / T), computed from probabilities (log p = logits + const)."""
+    if T == 1.0:
+        return probs
+    z = np.log(np.clip(probs, 1e-12, 1.0)) / T
+    z -= z.max(1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(1, keepdims=True)
+
+
+def fit_temperature(y, probs, grid=None) -> float:
+    """Temperature that minimises the negative log-likelihood on (val) labels."""
+    y = np.asarray(y)
+    grid = np.round(np.arange(0.5, 3.01, 0.05), 2) if grid is None else grid
+    best, best_nll = 1.0, float("inf")
+    for T in grid:
+        p = temperature_scale(probs, float(T))
+        nll = -np.log(np.clip(p[np.arange(len(y)), y], 1e-12, 1.0)).mean()
+        if nll < best_nll:
+            best, best_nll = float(T), nll
+    return best
+
+
+def top_confusions(cm, names, info=None, k: int = 25, min_count: int = 1) -> list[dict]:
+    """Largest off-diagonal cells of a confusion matrix: true class -> predicted class."""
+    cm = np.asarray(cm)
+    risk = [i["risk"] for i in info] if info else [None] * len(names)
+    out = []
+    for i in range(len(names)):
+        n = int(cm[i].sum())
+        for j in range(len(names)):
+            if i != j and cm[i, j] >= min_count:
+                out.append({"true": names[i], "pred": names[j], "count": int(cm[i, j]), "of": n,
+                            "share": float(cm[i, j] / n) if n else float("nan"),
+                            "true_risk": risk[i], "pred_risk": risk[j]})
+    out.sort(key=lambda d: (-d["count"], -d["share"]))
+    return out[:k]
+
+
+def confused_pairs(cm, names, k: int = 15) -> list[dict]:
+    """Species pairs mixed up in either direction, summed (A->B plus B->A)."""
+    cm = np.asarray(cm)
+    pairs = []
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            c = int(cm[i, j] + cm[j, i])
+            if c:
+                pairs.append({"a": names[i], "b": names[j], "count": c,
+                              "a_to_b": int(cm[i, j]), "b_to_a": int(cm[j, i])})
+    pairs.sort(key=lambda d: -d["count"])
+    return pairs[:k]
+
+
+def tradeoff(y_val, p_val, y, p, info, danger_targets=(0.90, 0.93, 0.95, 0.97),
+             cant_tell_extra=(0.0, 0.02)) -> list[dict]:
+    """How harmless recall and can't-tell rate move with the val recall targets.
+
+    For each (danger_recall, cant_tell_recall = danger_recall + extra) pair the
+    thresholds are picked on val and applied to (y, p), like the main run.
+    """
+    rows = []
+    for dt in danger_targets:
+        t = pick_danger_threshold(y_val, p_val, info, dt)
+        for ex in cant_tell_extra:
+            ct = min(dt + ex, 1.0)
+            c = pick_cant_tell(y_val, p_val, info, t, ct) if ex > 0 else 0.0
+            r = evaluate(y, p, info, t, c)["risk"]
+            rows.append({"val_danger_recall": dt, "val_with_cant_tell": ct, "t": t, "c": c,
+                         "venomous_recall": r["venomous_recall"], "harmless_recall": r["harmless_recall"],
+                         "cant_tell_rate": r["cant_tell_rate"],
+                         "harmless_called_dangerous": r["harmless_called_dangerous"]})
+    return rows
