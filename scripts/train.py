@@ -53,12 +53,20 @@ ROOT = Path(__file__).resolve().parent.parent
 SPLITS = ("train", "val", "test", "test_external")
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 
+# Run 2 defaults (2026-12-05). Run 1 used: convnext_base.clip_laion2b_augreg_ft_in12k_in1k_384,
+# img 384 (256 warm-up for 6 epochs), 16 epochs, lr 1e-4, focal gamma 2, smoothing 0.05,
+# no layer decay / EMA / group loss / temperature.
+RUN1 = dict(backbone="convnext_base.clip_laion2b_augreg_ft_in12k_in1k_384", img_size=384, warm_img_size=256,
+            warm_epochs=6, epochs=16, lr=1e-4, warmup_epochs=1, focal_gamma=2.0, label_smoothing=0.05,
+            drop_path=0.2, patience=5, layer_decay=1.0, ema_decay=0.0, group_loss=0.0, text_init=False,
+            grad_checkpointing=False, calibrate=False)
 DEFAULTS = dict(
-    backbone="convnext_base.clip_laion2b_augreg_ft_in12k_in1k_384",
-    img_size=384, warm_img_size=256, warm_epochs=6, epochs=16,
-    batch_size=32, lr=1e-4, head_lr=1e-3, weight_decay=0.05, warmup_epochs=1,
-    focal_gamma=2.0, label_smoothing=0.05, sampling_power=0.5, drop_path=0.2,
-    patience=5, tta=2, workers=4, seed=42,
+    backbone="hf-hub:imageomics/bioclip-2",   # BioCLIP 2: ViT-L/14 trained on 200M tree-of-life photos (MIT)
+    img_size=224, warm_img_size=0, warm_epochs=0, epochs=30,
+    batch_size=32, lr=3e-5, head_lr=1e-3, weight_decay=0.05, warmup_epochs=2, layer_decay=0.8,
+    focal_gamma=0.0, label_smoothing=0.1, sampling_power=0.5, drop_path=0.1,
+    group_loss=0.5, ema_decay=0.9995, text_init=True, grad_checkpointing=True, calibrate=True,
+    patience=8, tta=2, workers=4, seed=42,
     danger_recall=0.95, cant_tell_recall=0.97, region="Telangana",
     absent_harmless=0.05, absent_dangerous=0.5,
 )
@@ -141,7 +149,7 @@ class ImageList:
 
 def make_transforms(model, img_size, train: bool):
     from timm.data import create_transform, resolve_model_data_config
-    cfg = resolve_model_data_config(model)
+    cfg = getattr(model, "data_cfg", None) or resolve_model_data_config(model)
     if train:
         return create_transform(input_size=(3, img_size, img_size), is_training=True,
                                 scale=(0.35, 1.0), ratio=(0.75, 1.333), hflip=0.5, vflip=0.0,
@@ -190,7 +198,93 @@ class FocalLoss:
         return ((1 - pt) ** self.gamma * ce).mean()
 
 
-def build_model(backbone, num_classes, pretrained=True, drop_path=0.2):
+def is_openclip(backbone: str) -> bool:
+    return backbone.startswith(("hf-hub:", "openclip:"))
+
+
+def _openclip_classes():
+    import torch
+
+    class OpenClipClassifier(torch.nn.Module):
+        """open_clip image tower + linear head on the L2-normalised embedding.
+
+        The text tower is only used once, to start the head from the species names
+        (zero-shot weights), and is then dropped.
+        """
+
+        def __init__(self, visual, embed_dim, num_classes, data_cfg):
+            super().__init__()
+            self.visual = visual
+            self.head = torch.nn.Linear(embed_dim, num_classes)
+            self.data_cfg = data_cfg
+
+        def get_classifier(self):
+            return self.head
+
+        def set_grad_checkpointing(self, enable=True):
+            if hasattr(self.visual, "set_grad_checkpointing"):
+                self.visual.set_grad_checkpointing(enable)
+
+        def forward(self, x):
+            f = self.visual(x)
+            return self.head(torch.nn.functional.normalize(f.float(), dim=-1).to(f.dtype))
+
+    return OpenClipClassifier
+
+
+def class_prompt(ci: dict) -> str:
+    """Text used to start the head of one class from the CLIP text tower."""
+    special = {
+        "not_a_snake": "a photo of a lizard, worm, eel, rope or other thing that is not a snake.",
+        "other_harmless_snake": "a photo of a non-venomous snake.",
+        "other_dangerous_snake": "a photo of a venomous snake.",
+        "other_mild_snake": "a photo of a rear-fanged snake.",
+    }
+    if ci["name"] in special:
+        return special[ci["name"]]
+    if ci.get("species"):
+        return f"a photo of {ci['species']}."
+    return f"a photo of {ci['name'].replace('_', ' ')}."
+
+
+def build_openclip(backbone, num_classes, pretrained=True, img_size=224, class_info=None):
+    import torch
+    import open_clip
+    name = backbone[len("openclip:"):] if backbone.startswith("openclip:") else backbone
+    tag = None
+    if name.startswith("hf-hub:") is False and ":" in name:   # openclip:ViT-B-32:laion2b_s34b_b79k
+        name, tag = name.split(":", 1)
+    kw = {}
+    if img_size and img_size != 224:
+        kw["force_image_size"] = img_size   # position embeddings are resized from the 224 weights
+    if name.startswith("hf-hub:"):
+        clip = open_clip.create_model(name, load_weights=pretrained, **kw)
+    else:
+        clip = open_clip.create_model(name, pretrained=tag if pretrained else None, **kw)
+    cfg = getattr(clip.visual, "preprocess_cfg", None) or {}
+    data_cfg = {"mean": tuple(cfg.get("mean", open_clip.OPENAI_DATASET_MEAN)),
+                "std": tuple(cfg.get("std", open_clip.OPENAI_DATASET_STD))}
+    embed_dim = clip.visual.output_dim
+    model = _openclip_classes()(clip.visual, embed_dim, num_classes, data_cfg)
+    torch.nn.init.zeros_(model.head.bias)
+    if pretrained and class_info is not None:
+        tok = open_clip.get_tokenizer(name)
+        with torch.no_grad():
+            t = clip.encode_text(tok([class_prompt(ci) for ci in class_info]))
+            t = torch.nn.functional.normalize(t.float(), dim=-1)
+            scale = float(min(clip.logit_scale.exp().item(), 50.0))
+            model.head.weight.copy_(t * scale)
+        print(f"[model] head started from {num_classes} text prompts (zero-shot weights, scale {scale:.0f}), "
+              f"e.g. '{class_prompt(class_info[0])}'")
+    else:
+        torch.nn.init.normal_(model.head.weight, std=0.01)
+    del clip   # drops the text tower
+    return model
+
+
+def build_model(backbone, num_classes, pretrained=True, drop_path=0.2, img_size=224, class_info=None):
+    if is_openclip(backbone):
+        return build_openclip(backbone, num_classes, pretrained, img_size, class_info)
     import timm
     kw = dict(pretrained=pretrained, num_classes=num_classes, drop_path_rate=drop_path)
     if any(k in backbone for k in ("vit", "eva", "deit", "beit")):
@@ -198,21 +292,52 @@ def build_model(backbone, num_classes, pretrained=True, drop_path=0.2):
     return timm.create_model(backbone, **kw)
 
 
-def param_groups(model, lr, head_lr, wd):
+LAYER_RE = __import__("re").compile(r"(?:^|\.)(?:blocks|resblocks|stages|layers)\.(\d+)\.")
+EMBED_HINTS = ("patch_embed", "pos_embed", "cls_token", "conv1", "class_embedding", "positional_embedding",
+               "ln_pre", "stem")
+
+
+def layer_id(name: str, n_layers: int) -> int:
+    """0 = embeddings, 1..n_layers = blocks, n_layers + 1 = final norm/projection."""
+    m = LAYER_RE.search(name)
+    if m:
+        return int(m.group(1)) + 1
+    if any(h in name for h in EMBED_HINTS):
+        return 0
+    return n_layers + 1
+
+
+def param_groups(model, lr, head_lr, wd, layer_decay=1.0):
+    """AdamW groups: head at head_lr; backbone at lr, scaled by layer_decay per block from the top."""
     head = {id(p) for p in model.get_classifier().parameters()}
-    groups = {"bb_decay": [], "bb_no": [], "head_decay": [], "head_no": []}
-    for p in model.parameters():
-        if not p.requires_grad:
-            continue
+    named = [(n, p) for n, p in model.named_parameters() if p.requires_grad]
+    ids = [int(m.group(1)) for n, _ in named if (m := LAYER_RE.search(n))]
+    n_layers = (max(ids) + 1) if ids else 0
+    groups = {}
+    for n, p in named:
         no = p.ndim <= 1
-        key = ("head" if id(p) in head else "bb") + ("_no" if no else "_decay")
-        groups[key].append(p)
-    return [
-        {"params": groups["bb_decay"], "lr": lr, "weight_decay": wd},
-        {"params": groups["bb_no"], "lr": lr, "weight_decay": 0.0},
-        {"params": groups["head_decay"], "lr": head_lr, "weight_decay": wd},
-        {"params": groups["head_no"], "lr": head_lr, "weight_decay": 0.0},
-    ]
+        if id(p) in head:
+            key, g_lr = ("head", "no" if no else "decay"), head_lr
+        else:
+            lid = layer_id(n, n_layers)
+            key, g_lr = (f"layer{lid}", "no" if no else "decay"), lr * layer_decay ** (n_layers + 1 - lid)
+        g = groups.setdefault(key, {"params": [], "lr": g_lr, "weight_decay": 0.0 if no else wd})
+        g["params"].append(p)
+    return list(groups.values())
+
+
+def group_nll(logits, target, group_of_class):
+    """Auxiliary loss on the risk group (dangerous / harmless+mild / not a snake):
+    -log of the summed probability of the true group. Pushes probability mass to
+    the right group even when the species is wrong."""
+    import torch
+    logp = torch.log_softmax(logits.float(), -1)
+    out = []
+    for g in range(int(group_of_class.max().item()) + 1):
+        m = group_of_class == g
+        out.append(torch.logsumexp(logp[:, m], -1) if m.any() else torch.full_like(logp[:, 0], -1e4))
+    glogp = torch.stack(out, -1)
+    return -glogp.gather(1, group_of_class[target][:, None]).mean()
 
 
 def unwrap(model):
@@ -311,12 +436,18 @@ def evaluate_run(model, a, device, info, lists, weights, run_dir):
     if "val" not in probs:
         raise SystemExit("No val images.")
 
+    T_cal = 1.0
+    if getattr(a, "calibrate", False):
+        T_cal = se.fit_temperature(ys["val"], probs["val"])
+        probs = {s: se.temperature_scale(p, T_cal) for s, p in probs.items()}
+        print(f"[calibration] temperature {T_cal:.2f} (fitted on val; applied to every split before thresholds)")
+
     t = se.pick_danger_threshold(ys["val"], probs["val"], info, a.danger_recall)
     c = se.pick_cant_tell(ys["val"], probs["val"], info, t, a.cant_tell_recall)
     print(f"\n[thresholds] dangerous if P(dangerous) >= {t:.3f} (val, {a.danger_recall:.0%} caught by this alone); "
           f"can't tell if the top non-dangerous group is below {c:.2f} (val, {a.cant_tell_recall:.0%} with can't tell)")
 
-    results = {"threshold_dangerous": t, "threshold_cant_tell": c}
+    results = {"threshold_dangerous": t, "threshold_cant_tell": c, "temperature": T_cal}
     views = [("val", None), ("test", None), ("test_external", None)]
     if weights is not None:
         views += [("test_external", "species"), ("test_external", "full")]
@@ -332,7 +463,22 @@ def evaluate_run(model, a, device, info, lists, weights, run_dir):
             print(f"Targets on {key}:\n" + "\n".join(lines) + ("\n  ALL MET" if ok else "\n  NOT MET"))
         else:
             print("\n" + se.format_report(key, m, max_rows=0))
+        if s != "val":
+            print(f"\nMost confused on {key} (true -> predicted, argmax species):")
+            for d in se.top_confusions(m["confusion_matrix"], m["class_names"], info, k=15):
+                cross = "" if d["true_risk"] == d["pred_risk"] else f"   [{d['true_risk']} -> {d['pred_risk']}]"
+                print(f"  {d['true']:<30} -> {d['pred']:<30} {d['count']:>3} of {d['of']:<4}{cross}")
         results[key] = m
+    if "test_external" in probs:
+        p_ext = se.apply_prior(probs["test_external"], weights, info, "species") if weights is not None \
+            else probs["test_external"]
+        rows = se.tradeoff(ys["val"], probs["val"], ys["test_external"], p_ext, info)
+        results["tradeoff_test_external"] = rows
+        print("\nThreshold trade-off on test_external (thresholds picked on val for each setting):")
+        print(f"  {'val danger':>10} {'+cant tell':>10} {'venom rec':>10} {'harmless rec':>13} {'cant tell':>10}")
+        for r in rows:
+            print(f"  {r['val_danger_recall']:>10.2f} {r['val_with_cant_tell']:>10.2f} {r['venomous_recall']:>10.3f} "
+                  f"{r['harmless_recall']:>13.3f} {r['cant_tell_rate']:>10.3f}")
     np.savez_compressed(run_dir / "eval_probs.npz",
                         **{f"{s}_probs": p for s, p in probs.items()}, **{f"{s}_labels": y for s, y in ys.items()})
     for key, m in results.items():
@@ -377,8 +523,8 @@ def train(a):
         if ckpt["class_names"] != class_names:
             raise SystemExit("Class folders differ from the checkpoint's classes.")
         a.backbone, a.img_size = ckpt["backbone"], ckpt["img_size"]
-        model = build_model(a.backbone, len(class_names), pretrained=False)
-        model.load_state_dict(ckpt["state_dict"])
+        model = build_model(a.backbone, len(class_names), pretrained=False, img_size=a.img_size)
+        model.load_state_dict({k: v.float() for k, v in ckpt["state_dict"].items()})
         model.to(device)
         if n_gpu > 1:
             model = torch.nn.DataParallel(model)
@@ -386,14 +532,25 @@ def train(a):
         (run_dir / "metrics.json").write_text(json.dumps(results, indent=2, default=float))
         return model, results, run_dir
 
-    model = build_model(a.backbone, len(class_names), pretrained=not a.no_pretrained, drop_path=a.drop_path)
+    model = build_model(a.backbone, len(class_names), pretrained=not a.no_pretrained, drop_path=a.drop_path,
+                        img_size=a.img_size, class_info=info if a.text_init else None)
+    if a.grad_checkpointing and hasattr(model, "set_grad_checkpointing"):
+        model.set_grad_checkpointing(True)
+        print("[model] gradient checkpointing on (less GPU memory, about 25% slower)")
     model.to(device)
     if n_gpu > 1:
         model = torch.nn.DataParallel(model)
     m0 = unwrap(model)
     print(f"[model] {a.backbone}: {sum(p.numel() for p in m0.parameters()) / 1e6:.1f}M parameters")
 
-    opt = torch.optim.AdamW(param_groups(m0, a.lr, a.head_lr, a.weight_decay))
+    opt = torch.optim.AdamW(param_groups(m0, a.lr, a.head_lr, a.weight_decay, a.layer_decay))
+    ema = None
+    if a.ema_decay > 0:
+        from timm.utils import ModelEmaV3
+        ema = ModelEmaV3(m0, decay=a.ema_decay, use_warmup=True)
+        print(f"[model] weight EMA, decay {a.ema_decay}")
+    grp = {"dangerous": 0, "mild": 1, "harmless": 1, "not_a_snake": 2}
+    group_of_class = torch.tensor([grp[i["risk"]] for i in info], device=device)
     paths, labels = lists["train"]
     steps_per_epoch = max(len(paths) // a.batch_size, 1)
     total, warm = a.epochs * steps_per_epoch, a.warmup_epochs * steps_per_epoch
@@ -404,6 +561,7 @@ def train(a):
 
     val_paths, val_labels = lists["val"]
     best, bad, history, cur_res, train_loader, val_loader = -1.0, 0, [], None, None, None
+    gstep = 0
     for epoch in range(1, a.epochs + 1):
         res = a.warm_img_size if (epoch <= a.warm_epochs and a.warm_img_size) else a.img_size
         if res != cur_res:
@@ -422,6 +580,8 @@ def train(a):
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
                 logits = model(x)
             loss = loss_fn(logits, y)
+            if a.group_loss > 0:
+                loss = loss + a.group_loss * group_nll(logits, y, group_of_class)
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
@@ -429,6 +589,9 @@ def train(a):
             scaler.step(opt)
             scaler.update()
             sched.step()
+            gstep += 1
+            if ema is not None:
+                ema.update(m0, step=gstep)
             tot, n = tot + loss.item() * len(y), n + len(y)
             if a.log_every and i % a.log_every == 0:
                 print(f"  step {i}/{len(train_loader)} loss {loss.item():.4f} "
@@ -436,20 +599,32 @@ def train(a):
         vp = predict(model, val_loader, device, tta=1)
         vmr = macro_recall(val_labels, vp)
         vtop1 = float((vp.argmax(1) == val_labels).mean())
+        use_ema, ema_vmr = False, float("nan")
+        if ema is not None:
+            ev = ema.module
+            ev_run = torch.nn.DataParallel(ev) if n_gpu > 1 else ev
+            ep = predict(ev_run, val_loader, device, tta=1)
+            ema_vmr = macro_recall(val_labels, ep)
+            if ema_vmr > vmr:
+                use_ema, vmr, vtop1 = True, ema_vmr, float((ep.argmax(1) == val_labels).mean())
         row = {"epoch": epoch, "res": res, "train_loss": tot / max(n, 1), "val_macro_recall": vmr,
-               "val_top1": vtop1, "lr": opt.param_groups[0]["lr"], "minutes": (time.time() - t0) / 60}
+               "val_top1": vtop1, "val_macro_recall_ema": ema_vmr, "best_is_ema": use_ema,
+               "lr": max(g["lr"] for g in opt.param_groups), "minutes": (time.time() - t0) / 60}
         history.append(row)
-        print(f"[epoch {epoch}/{a.epochs}] loss {row['train_loss']:.4f}  val macro recall {vmr:.4f}  "
-              f"top-1 {vtop1:.4f}  ({row['minutes']:.1f} min)", flush=True)
+        print(f"[epoch {epoch}/{a.epochs}] loss {row['train_loss']:.4f}  val macro recall {vmr:.4f}"
+              f"{' (EMA weights)' if use_ema else ''}  top-1 {vtop1:.4f}  ({row['minutes']:.1f} min)", flush=True)
         with open(run_dir / "history.csv", "w", newline="") as f:
             wr = csv.DictWriter(f, fieldnames=list(row))
             wr.writeheader()
             wr.writerows(history)
         if vmr > best:
             best, bad = vmr, 0
-            torch.save({"state_dict": m0.state_dict(), "class_names": class_names, "backbone": a.backbone,
-                        "img_size": a.img_size, "epoch": epoch, "val_macro_recall": vmr}, run_dir / "best.pt")
-            print(f"  saved best.pt (val macro recall {vmr:.4f})")
+            src = ema.module if use_ema else m0
+            sd = {k: (v.half() if v.is_floating_point() else v) for k, v in src.state_dict().items()}
+            torch.save({"state_dict": sd, "class_names": class_names, "backbone": a.backbone,
+                        "img_size": a.img_size, "epoch": epoch, "val_macro_recall": vmr, "ema": use_ema},
+                       run_dir / "best.pt")
+            print(f"  saved best.pt (val macro recall {vmr:.4f}{', EMA' if use_ema else ''}, fp16)")
         else:
             bad += 1
             if res == a.img_size and bad >= a.patience:
@@ -457,7 +632,7 @@ def train(a):
                 break
 
     ckpt = torch.load(run_dir / "best.pt", map_location="cpu", weights_only=False)
-    m0.load_state_dict(ckpt["state_dict"])
+    m0.load_state_dict({k: v.float() for k, v in ckpt["state_dict"].items()})
     print(f"\n[best] epoch {ckpt['epoch']}, val macro recall {ckpt['val_macro_recall']:.4f}")
     results = evaluate_run(model, a, device, info, lists, weights, run_dir)
     results["best_epoch"] = ckpt["epoch"]
@@ -486,6 +661,18 @@ def parse_args(argv=None):
     ap.add_argument("--lr", type=float, default=D["lr"], help="backbone learning rate")
     ap.add_argument("--head_lr", type=float, default=D["head_lr"])
     ap.add_argument("--weight_decay", type=float, default=D["weight_decay"])
+    ap.add_argument("--layer_decay", type=float, default=D["layer_decay"],
+                    help="lr x this per block from the top (1 = off); protects pretrained early layers")
+    ap.add_argument("--ema_decay", type=float, default=D["ema_decay"], help="weight EMA (0 = off)")
+    ap.add_argument("--group_loss", type=float, default=D["group_loss"],
+                    help="weight of the extra loss on the risk group (0 = off)")
+    ap.add_argument("--text_init", type=int, default=int(D["text_init"]), choices=[0, 1],
+                    help="open_clip backbones: start the head from the species names")
+    ap.add_argument("--grad_checkpointing", type=int, default=int(D["grad_checkpointing"]), choices=[0, 1])
+    ap.add_argument("--calibrate", type=int, default=int(D["calibrate"]), choices=[0, 1],
+                    help="fit a temperature on val before picking thresholds")
+    ap.add_argument("--preset", choices=["run2", "run1"], default="run2",
+                    help="run1 = the settings of the first species run (ConvNeXt-B 384), for comparison")
     ap.add_argument("--warmup_epochs", type=int, default=D["warmup_epochs"])
     ap.add_argument("--focal_gamma", type=float, default=D["focal_gamma"])
     ap.add_argument("--label_smoothing", type=float, default=D["label_smoothing"])
@@ -516,8 +703,19 @@ def parse_args(argv=None):
     return ap.parse_args(argv)
 
 
+def apply_preset(a, argv):
+    """--preset run1 restores run 1's settings, except options given explicitly."""
+    if a.preset != "run1":
+        return a
+    given = {x.split("=")[0].lstrip("-") for x in (argv if argv is not None else sys.argv[1:]) if x.startswith("--")}
+    for k, v in RUN1.items():
+        if k not in given:
+            setattr(a, k, v)
+    return a
+
+
 def main(argv=None):
-    a = parse_args(argv)
+    a = apply_preset(parse_args(argv), argv)
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
     return train(a)
 
