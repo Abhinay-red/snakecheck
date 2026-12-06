@@ -77,6 +77,11 @@ def main(argv=None):
             lines.append(f"  val danger {r['val_danger_recall']:.2f} (+can't tell {r['val_with_cant_tell']:.2f}): "
                          f"venomous {r['venomous_recall']:.3f}, harmless {r['harmless_recall']:.3f}, "
                          f"can't tell {r['cant_tell_rate']:.3f}")
+    if res.get("topk_tradeoff_test_external"):
+        lines.append("\nTop-k warning rule on test_external:")
+        for r in res["topk_tradeoff_test_external"]:
+            lines.append(f"  {r['rule']:<16} venomous {r['venomous_recall']:.3f}, harmless {r['harmless_recall']:.3f}, "
+                         f"can't tell {r['cant_tell_rate']:.3f}")
     print("\n".join(lines))
     return lines
 

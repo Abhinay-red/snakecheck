@@ -56,17 +56,28 @@ IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 # Run 2 defaults (2026-12-05). Run 1 used: convnext_base.clip_laion2b_augreg_ft_in12k_in1k_384,
 # img 384 (256 warm-up for 6 epochs), 16 epochs, lr 1e-4, focal gamma 2, smoothing 0.05,
 # no layer decay / EMA / group loss / temperature.
+RUN2 = dict(epochs=30, patience=8, warmup_epochs=2, layer_decay=0.8, danger_weight=1.0, class_boost="",
+            photo_aug=0)
 RUN1 = dict(backbone="convnext_base.clip_laion2b_augreg_ft_in12k_in1k_384", img_size=384, warm_img_size=256,
             warm_epochs=6, epochs=16, lr=1e-4, warmup_epochs=1, focal_gamma=2.0, label_smoothing=0.05,
             drop_path=0.2, patience=5, layer_decay=1.0, ema_decay=0.0, group_loss=0.0, text_init=False,
-            grad_checkpointing=False, calibrate=False)
+            grad_checkpointing=False, calibrate=False, danger_weight=1.0, class_boost="", photo_aug=0)
 DEFAULTS = dict(
     backbone="hf-hub:imageomics/bioclip-2",   # BioCLIP 2: ViT-L/14 trained on 200M tree-of-life photos (MIT)
-    img_size=224, warm_img_size=0, warm_epochs=0, epochs=30,
-    batch_size=32, lr=3e-5, head_lr=1e-3, weight_decay=0.05, warmup_epochs=2, layer_decay=0.8,
+    # run 3: run 2's best epoch was 6 of 30 (early stop at 14), so a 12-epoch schedule lets the
+    # learning rate actually anneal around where the model peaks, and saves about 4 hours.
+    img_size=224, warm_img_size=0, warm_epochs=0, epochs=12,
+    batch_size=32, lr=3e-5, head_lr=1e-3, weight_decay=0.05, warmup_epochs=1, layer_decay=0.75,
     focal_gamma=0.0, label_smoothing=0.1, sampling_power=0.5, drop_path=0.1,
     group_loss=0.5, ema_decay=0.9995, text_init=True, grad_checkpointing=True, calibrate=True,
-    patience=8, tta=2, workers=4, seed=42,
+    patience=4, tta=2, workers=4, seed=42, max_hours=10.0,
+    # run 3, targeted at Telangana cobras and kraits being called harmless:
+    danger_weight=2.0,     # loss x this for images of dangerous species
+    class_boost="naja_naja=2,bungarus_caeruleus=2,ptyas_mucosa=1.5,lycodon_aulicus=1.5,"
+                "lycodon_fasciolatus=1.5,lycodon_striatus=1.5,oligodon_taeniolatus=1.5,"
+                "dendrelaphis_tristis=1.25,fowlea_piscator=1.25",
+    photo_aug=1,           # phone-photo augmentation: colour, grey/night, blur, low resolution
+    topk_k=0, topk_min=0.05,
     danger_recall=0.95, cant_tell_recall=0.97, region="Telangana",
     absent_harmless=0.05, absent_dangerous=0.5,
 )
@@ -147,26 +158,74 @@ class ImageList:
                 print(f"[warn] augmentation failed on {self.paths[i]}: {e}", flush=True)
 
 
-def make_transforms(model, img_size, train: bool):
+class PhonePhotoAug:
+    """Run 3: make training photos look more like quick phone shots (Telangana test photos
+    are often at night, with flash, blurred or small). Applied to the PIL image before
+    timm's crop/RandAugment."""
+
+    def __init__(self, p_jitter=0.5, p_gray=0.08, p_blur=0.15, p_lowres=0.2, p_dark=0.1):
+        from torchvision import transforms as tv
+        self.jitter = tv.ColorJitter(0.35, 0.35, 0.25, 0.03)
+        self.p = (p_jitter, p_gray, p_blur, p_lowres, p_dark)
+
+    def __call__(self, img):
+        from PIL import ImageEnhance, ImageFilter, ImageOps
+        pj, pg, pb, pl, pd = self.p
+        if random.random() < pj:
+            img = self.jitter(img)
+        if random.random() < pd:   # dark photo, or night photo lit by flash
+            img = ImageEnhance.Brightness(img).enhance(random.uniform(0.35, 0.7))
+        if random.random() < pg:
+            img = ImageOps.grayscale(img).convert("RGB")
+        if random.random() < pb:
+            img = img.filter(ImageFilter.GaussianBlur(random.uniform(0.6, 2.0)))
+        if random.random() < pl:   # small or distant snake: lose detail, then upscale again
+            w, h = img.size
+            f = random.uniform(0.2, 0.5)
+            img = img.resize((max(int(w * f), 32), max(int(h * f), 32))).resize((w, h))
+        return img
+
+
+def make_transforms(model, img_size, train: bool, photo_aug: bool = False):
     from timm.data import create_transform, resolve_model_data_config
     cfg = getattr(model, "data_cfg", None) or resolve_model_data_config(model)
     if train:
-        return create_transform(input_size=(3, img_size, img_size), is_training=True,
+        t = create_transform(input_size=(3, img_size, img_size), is_training=True,
                                 scale=(0.35, 1.0), ratio=(0.75, 1.333), hflip=0.5, vflip=0.0,
                                 auto_augment="rand-m9-mstd0.5", re_prob=0.1,
                                 interpolation="bicubic", mean=cfg["mean"], std=cfg["std"])
+        if photo_aug:
+            from torchvision import transforms as tv
+            t = tv.Compose([PhonePhotoAug(), t])
+        return t
     return create_transform(input_size=(3, img_size, img_size), is_training=False, crop_pct=1.0,
                             interpolation="bicubic", mean=cfg["mean"], std=cfg["std"])
 
 
-def make_loader(paths, labels, transform, batch_size, workers, train=False, sampling_power=0.5, seed=0):
+def parse_boost(spec: str, class_names) -> np.ndarray:
+    """'naja_naja=2,ptyas_mucosa=1.5' -> per-class multipliers (unknown names are reported, not fatal)."""
+    b = np.ones(len(class_names))
+    for part in filter(None, (x.strip() for x in (spec or "").split(","))):
+        name, _, val = part.partition("=")
+        if name.strip() in class_names:
+            b[class_names.index(name.strip())] = float(val)
+        else:
+            print(f"[warn] class_boost: no class {name.strip()!r}")
+    return b
+
+
+def make_loader(paths, labels, transform, batch_size, workers, train=False, sampling_power=0.5, seed=0,
+                class_boost=None):
     import torch
     from torch.utils.data import DataLoader, WeightedRandomSampler
     ds = ImageList(paths, labels, transform)
     sampler = None
     if train and sampling_power > 0:
         counts = np.bincount(labels)
-        w = (1.0 / np.maximum(counts, 1) ** sampling_power)[labels]
+        cw = 1.0 / np.maximum(counts, 1) ** sampling_power
+        if class_boost is not None:
+            cw = cw * class_boost[: len(cw)]
+        w = cw[labels]
         g = torch.Generator().manual_seed(seed)
         sampler = WeightedRandomSampler(torch.as_tensor(w, dtype=torch.double), len(labels),
                                         replacement=True, generator=g)
@@ -185,7 +244,7 @@ class FocalLoss:
     def __init__(self, gamma=2.0, smoothing=0.0):
         self.gamma, self.smoothing = gamma, smoothing
 
-    def __call__(self, logits, target):
+    def __call__(self, logits, target, weight=None):
         import torch
         import torch.nn.functional as F
         logp = F.log_softmax(logits.float(), dim=-1)
@@ -195,7 +254,8 @@ class FocalLoss:
             dist.scatter_(1, target[:, None], 1.0 - self.smoothing)
         ce = -(dist * logp).sum(-1)
         pt = logp.gather(1, target[:, None]).squeeze(1).exp()
-        return ((1 - pt) ** self.gamma * ce).mean()
+        loss = (1 - pt) ** self.gamma * ce
+        return (loss * weight).sum() / weight.sum() if weight is not None else loss.mean()
 
 
 def is_openclip(backbone: str) -> bool:
@@ -326,7 +386,7 @@ def param_groups(model, lr, head_lr, wd, layer_decay=1.0):
     return list(groups.values())
 
 
-def group_nll(logits, target, group_of_class):
+def group_nll(logits, target, group_of_class, weight=None):
     """Auxiliary loss on the risk group (dangerous / harmless+mild / not a snake):
     -log of the summed probability of the true group. Pushes probability mass to
     the right group even when the species is wrong."""
@@ -337,7 +397,8 @@ def group_nll(logits, target, group_of_class):
         m = group_of_class == g
         out.append(torch.logsumexp(logp[:, m], -1) if m.any() else torch.full_like(logp[:, 0], -1e4))
     glogp = torch.stack(out, -1)
-    return -glogp.gather(1, group_of_class[target][:, None]).mean()
+    nll = -glogp.gather(1, group_of_class[target][:, None]).squeeze(1)
+    return (nll * weight).sum() / weight.sum() if weight is not None else nll.mean()
 
 
 def unwrap(model):
@@ -447,7 +508,13 @@ def evaluate_run(model, a, device, info, lists, weights, run_dir):
     print(f"\n[thresholds] dangerous if P(dangerous) >= {t:.3f} (val, {a.danger_recall:.0%} caught by this alone); "
           f"can't tell if the top non-dangerous group is below {c:.2f} (val, {a.cant_tell_recall:.0%} with can't tell)")
 
-    results = {"threshold_dangerous": t, "threshold_cant_tell": c, "temperature": T_cal}
+    topk = (a.topk_k, a.topk_min) if getattr(a, "topk_k", 0) else None
+    if topk:
+        c = se.pick_cant_tell(ys["val"], probs["val"], info, t, a.cant_tell_recall, topk)
+        print(f"[top-k rule] also dangerous if a dangerous species is in the top {a.topk_k} with p >= {a.topk_min}; "
+              f"can't tell re-picked: below {c:.2f}")
+    results = {"threshold_dangerous": t, "threshold_cant_tell": c, "temperature": T_cal,
+               "topk_rule": list(topk) if topk else None}
     views = [("val", None), ("test", None), ("test_external", None)]
     if weights is not None:
         views += [("test_external", "species"), ("test_external", "full")]
@@ -455,7 +522,8 @@ def evaluate_run(model, a, device, info, lists, weights, run_dir):
         if s not in probs:
             continue
         key = s if mode is None else f"{s}+{a.region.lower()}_prior_{mode}"
-        m = se.evaluate(ys[s], se.apply_prior(probs[s], weights if mode else None, info, mode or "species"), info, t, c)
+        m = se.evaluate(ys[s], se.apply_prior(probs[s], weights if mode else None, info, mode or "species"), info, t, c,
+                        topk=topk)
         if s != "val":
             ok, lines = se.gate_check(m)
             m["targets_met"] = ok
@@ -479,8 +547,26 @@ def evaluate_run(model, a, device, info, lists, weights, run_dir):
         for r in rows:
             print(f"  {r['val_danger_recall']:>10.2f} {r['val_with_cant_tell']:>10.2f} {r['venomous_recall']:>10.3f} "
                   f"{r['harmless_recall']:>13.3f} {r['cant_tell_rate']:>10.3f}")
+        rows = se.topk_tradeoff(ys["val"], probs["val"], ys["test_external"], p_ext, info, t, c,
+                                ct_target=a.cant_tell_recall)
+        results["topk_tradeoff_test_external"] = rows
+        print(f"\nTop-k warning (SnakeCLEF style) on test_external, added to the main thresholds "
+              f"(t={t:.3f}; can't tell re-picked on val per rule). Without it: see the report above.")
+        print(f"  {'rule':<16} {'val venom':>9} {'val harmless':>12} {'venom rec':>10} {'w/o cant tell':>13} "
+              f"{'harmless rec':>12} {'cant tell':>9}")
+        for r in rows:
+            print(f"  {r['rule']:<16} {r['val_venomous_recall']:>9.3f} {r['val_harmless_recall']:>12.3f} "
+                  f"{r['venomous_recall']:>10.3f} {r['venomous_recall_without_cant_tell']:>13.3f} "
+                  f"{r['harmless_recall']:>12.3f} {r['cant_tell_rate']:>9.3f}")
+        write_misses(run_dir, lists["test_external"][0], ys["test_external"], p_ext, info, t, c, topk,
+                     "test_external", a.region)
+    if "test" in probs:
+        write_misses(run_dir, lists["test"][0], ys["test"], probs["test"], info, t, c, topk, "test", None)
     np.savez_compressed(run_dir / "eval_probs.npz",
-                        **{f"{s}_probs": p for s, p in probs.items()}, **{f"{s}_labels": y for s, y in ys.items()})
+                        **{f"{s}_probs": p for s, p in probs.items()}, **{f"{s}_labels": y for s, y in ys.items()},
+                        **{f"{s}_paths": np.array([str(Path(x).relative_to(a.data_dir)) if str(x).startswith(str(a.data_dir))
+                                                   else str(x) for x in lists[s][0]]) for s in probs},
+                        temperature=np.array(T_cal))
     for key, m in results.items():
         if isinstance(m, dict) and "confusion_matrix" in m:
             with open(run_dir / f"confusion_{key}.csv", "w", newline="") as f:
@@ -489,6 +575,71 @@ def evaluate_run(model, a, device, info, lists, weights, run_dir):
                 for name, row in zip(m["class_names"], m["confusion_matrix"]):
                     wr.writerow([name] + row)
     return results
+
+
+def write_misses(run_dir, paths, y, probs, info, t, c, topk, split, region, max_thumbs=150):
+    """List the images worth a human look, and copy small versions of them.
+
+    misses_<split>.csv: every dangerous snake not flagged (dangerous or can't tell),
+    every Big Four photo given the wrong species, and every harmless snake flagged
+    dangerous, with the top-3 classes. Thumbnails of the first two kinds go to
+    missed_<split>/, so wrong labels in the test set can be spotted by eye.
+    """
+    from PIL import Image
+    names = [i["name"] for i in info]
+    calls = se.decide(probs, info, t, c, topk)
+    g = se.group_probs(probs, info)
+    tg = se.true_groups(y, info)
+    pred = probs.argmax(1)
+    top3 = np.argsort(-probs, 1)[:, :3]
+    rows = []
+    for i in range(len(y)):
+        bf = info[y[i]]["big_four"] and pred[i] != y[i]
+        missed = tg[i] == 0 and calls[i] not in (se.CALL_DANGEROUS, se.CALL_CANT_TELL)
+        over = tg[i] == 1 and calls[i] == se.CALL_DANGEROUS
+        if not (bf or missed or over):
+            continue
+        kind = "dangerous_missed" if missed else ("big_four_wrong_species" if bf else "harmless_called_dangerous")
+        rows.append({"kind": kind, "path": paths[i], "true": names[y[i]], "call": se.CALL_NAMES[calls[i]],
+                     "p_dangerous": round(float(g["dangerous"][i]), 3),
+                     **{f"top{j + 1}": f"{names[k]} {probs[i, k]:.2f}" for j, k in enumerate(top3[i])}})
+    order = {"dangerous_missed": 0, "big_four_wrong_species": 1, "harmless_called_dangerous": 2}
+    rows.sort(key=lambda r: (order[r["kind"]], r["true"]))
+    if not rows:
+        return
+    with open(run_dir / f"misses_{split}.csv", "w", newline="") as f:
+        wr = csv.DictWriter(f, fieldnames=list(rows[0]))
+        wr.writeheader()
+        wr.writerows(rows)
+    out = run_dir / f"missed_{split}"
+    out.mkdir(exist_ok=True)
+    n = 0
+    for r in rows:
+        if r["kind"] == "harmless_called_dangerous" or n >= max_thumbs:
+            continue
+        try:
+            with Image.open(r["path"]) as im:
+                im = im.convert("RGB")
+                im.thumbnail((400, 400))
+                im.save(out / f"{n:03d}_{r['kind'][:6]}_{r['true']}__as_{r['top1'].split()[0]}.jpg", quality=85)
+                n += 1
+        except Exception as e:
+            print(f"[warn] thumbnail {r['path']}: {e}")
+    counts = {k: sum(r["kind"] == k for r in rows) for k in order}
+    print(f"[misses] {split}: " + ", ".join(f"{k} {v}" for k, v in counts.items())
+          + f" -> misses_{split}.csv, {n} thumbnails in missed_{split}/")
+
+
+def save_small_zip(run_dir: Path) -> Path:
+    """Everything except the weights, so it downloads in seconds."""
+    import zipfile
+    out = run_dir.parent.parent / f"snakecheck_results_{run_dir.name}.zip"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(run_dir.rglob("*")):
+            if f.is_file() and f.suffix != ".pt":
+                z.write(f, f.relative_to(run_dir.parent))
+    print(f"[saved] {out} ({out.stat().st_size / 1e6:.1f} MB, results without weights)")
+    return out
 
 
 def train(a):
@@ -530,6 +681,7 @@ def train(a):
             model = torch.nn.DataParallel(model)
         results = evaluate_run(model, a, device, info, lists, weights, run_dir)
         (run_dir / "metrics.json").write_text(json.dumps(results, indent=2, default=float))
+        save_small_zip(run_dir)
         return model, results, run_dir
 
     model = build_model(a.backbone, len(class_names), pretrained=not a.no_pretrained, drop_path=a.drop_path,
@@ -551,6 +703,14 @@ def train(a):
         print(f"[model] weight EMA, decay {a.ema_decay}")
     grp = {"dangerous": 0, "mild": 1, "harmless": 1, "not_a_snake": 2}
     group_of_class = torch.tensor([grp[i["risk"]] for i in info], device=device)
+    sample_w_of_class = torch.tensor([a.danger_weight if i["risk"] == "dangerous" else 1.0 for i in info],
+                                     device=device)
+    boost = parse_boost(a.class_boost, class_names)
+    if a.class_boost:
+        print("[sampling] boosted: " + ", ".join(f"{class_names[i]} x{boost[i]:g}" for i in np.where(boost != 1)[0]))
+    if a.danger_weight != 1:
+        print(f"[loss] dangerous species weighted x{a.danger_weight:g}")
+    t_start = time.time()
     paths, labels = lists["train"]
     steps_per_epoch = max(len(paths) // a.batch_size, 1)
     total, warm = a.epochs * steps_per_epoch, a.warmup_epochs * steps_per_epoch
@@ -566,8 +726,9 @@ def train(a):
         res = a.warm_img_size if (epoch <= a.warm_epochs and a.warm_img_size) else a.img_size
         if res != cur_res:
             cur_res = res
-            train_loader = make_loader(paths, labels, make_transforms(m0, res, True), a.batch_size, a.workers,
-                                       train=True, sampling_power=a.sampling_power, seed=a.seed)
+            train_loader = make_loader(paths, labels, make_transforms(m0, res, True, bool(a.photo_aug)), a.batch_size,
+                                       a.workers, train=True, sampling_power=a.sampling_power, seed=a.seed,
+                                       class_boost=boost)
             val_loader = make_loader(val_paths, val_labels, make_transforms(m0, res, False), a.batch_size * 2,
                                      a.workers)
             if epoch > 1:
@@ -579,9 +740,10 @@ def train(a):
             x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
                 logits = model(x)
-            loss = loss_fn(logits, y)
+            sw = sample_w_of_class[y] if a.danger_weight != 1 else None
+            loss = loss_fn(logits, y, sw)
             if a.group_loss > 0:
-                loss = loss + a.group_loss * group_nll(logits, y, group_of_class)
+                loss = loss + a.group_loss * group_nll(logits, y, group_of_class, sw)
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
@@ -630,6 +792,10 @@ def train(a):
             if res == a.img_size and bad >= a.patience:
                 print(f"[early stop] no val gain for {a.patience} epochs")
                 break
+        hours = (time.time() - t_start) / 3600
+        if a.max_hours and hours + 1.3 * row["minutes"] / 60 > a.max_hours:
+            print(f"[time] {hours:.1f} h used; stopping before --max_hours {a.max_hours} so evaluation and saving finish")
+            break
 
     ckpt = torch.load(run_dir / "best.pt", map_location="cpu", weights_only=False)
     m0.load_state_dict({k: v.float() for k, v in ckpt["state_dict"].items()})
@@ -641,6 +807,7 @@ def train(a):
         "threshold_dangerous": results["threshold_dangerous"],
         "threshold_cant_tell": results["threshold_cant_tell"],
         "best_epoch": ckpt["epoch"], "history": history}), indent=2, default=float))
+    save_small_zip(run_dir)
     print(f"\n[done] {run_dir}: best.pt, model_card.json, metrics.json, history.csv, confusion_*.csv")
     return model, results, run_dir
 
@@ -671,8 +838,20 @@ def parse_args(argv=None):
     ap.add_argument("--grad_checkpointing", type=int, default=int(D["grad_checkpointing"]), choices=[0, 1])
     ap.add_argument("--calibrate", type=int, default=int(D["calibrate"]), choices=[0, 1],
                     help="fit a temperature on val before picking thresholds")
-    ap.add_argument("--preset", choices=["run2", "run1"], default="run2",
-                    help="run1 = the settings of the first species run (ConvNeXt-B 384), for comparison")
+    ap.add_argument("--danger_weight", type=float, default=D["danger_weight"],
+                    help="loss weight for photos of dangerous species (1 = off)")
+    ap.add_argument("--class_boost", default=D["class_boost"],
+                    help="extra sampling per class, e.g. 'naja_naja=2,ptyas_mucosa=1.5' ('' = off)")
+    ap.add_argument("--photo_aug", type=int, default=D["photo_aug"], choices=[0, 1],
+                    help="phone-photo augmentation (colour, dark/grey, blur, low resolution)")
+    ap.add_argument("--topk_k", type=int, default=D["topk_k"],
+                    help="app rule: also say dangerous if a dangerous species is in the top k (0 = off; "
+                         "every k is reported in the top-k table anyway)")
+    ap.add_argument("--topk_min", type=float, default=D["topk_min"], help="min probability for the top-k rule")
+    ap.add_argument("--max_hours", type=float, default=D["max_hours"],
+                    help="stop training in time to evaluate and save (Kaggle sessions end at 12 h)")
+    ap.add_argument("--preset", choices=["run3", "run2", "run1"], default="run3",
+                    help="run2 / run1 = the settings of earlier species runs, for comparison")
     ap.add_argument("--warmup_epochs", type=int, default=D["warmup_epochs"])
     ap.add_argument("--focal_gamma", type=float, default=D["focal_gamma"])
     ap.add_argument("--label_smoothing", type=float, default=D["label_smoothing"])
@@ -704,11 +883,11 @@ def parse_args(argv=None):
 
 
 def apply_preset(a, argv):
-    """--preset run1 restores run 1's settings, except options given explicitly."""
-    if a.preset != "run1":
+    """--preset run1 / run2 restores an earlier run's settings, except options given explicitly."""
+    if a.preset == "run3":
         return a
     given = {x.split("=")[0].lstrip("-") for x in (argv if argv is not None else sys.argv[1:]) if x.startswith("--")}
-    for k, v in RUN1.items():
+    for k, v in (RUN1 if a.preset == "run1" else RUN2).items():
         if k not in given:
             setattr(a, k, v)
     return a

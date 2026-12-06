@@ -145,3 +145,14 @@ def test_tradeoff_rows(info):
     rows = se.tradeoff(y, p, y, p, info)
     assert len(rows) == 8
     assert all(0 <= r["harmless_recall"] <= 1 for r in rows)
+
+
+def test_topk_rule_flags_dangerous_in_top_k(info):
+    # classes: naja_naja(d), hypnale_hypnale(d), ptyas_mucosa, boiga_trigonata, other_harmless, other_dangerous(d), not_a_snake
+    p = np.array([[0.08, 0.0, 0.80, 0.05, 0.05, 0.0, 0.02]])
+    assert se.topk_danger(p, info, 1).tolist() == [False]
+    assert se.topk_danger(p, info, 2).tolist() == [True]
+    assert se.topk_danger(p, info, 2, min_prob=0.10).tolist() == [False]
+    # P(dangerous)=0.08 is under t=0.5: harmless without the rule, dangerous with top-2
+    assert se.decide(p, info, 0.5, 0.0)[0] == se.CALL_HARMLESS
+    assert se.decide(p, info, 0.5, 0.0, topk=(2, 0.05))[0] == se.CALL_DANGEROUS
