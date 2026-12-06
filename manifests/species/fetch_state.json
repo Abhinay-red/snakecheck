@@ -285,7 +285,7 @@
   },
   "main|bungarus_caeruleus|Bungarus caeruleus": {
     "exhausted": true,
-    "id_above": 417431432
+    "id_above": 418373916
   },
   "main|bungarus_fasciatus|Bungarus fasciatus": {
     "exhausted": true,
@@ -361,7 +361,7 @@
   },
   "main|fowlea_piscator|Fowlea piscator": {
     "exhausted": false,
-    "id_above": 246606194
+    "id_above": 264576241
   },
   "main|gloydius_himalayanus|Gloydius himalayanus": {
     "exhausted": true,
@@ -385,15 +385,15 @@
   },
   "main|lycodon_aulicus|Lycodon aulicus": {
     "exhausted": true,
-    "id_above": 417597725
+    "id_above": 418655431
   },
   "main|lycodon_fasciolatus|Lycodon fasciolatus": {
     "exhausted": true,
-    "id_above": 418200530
+    "id_above": 418508175
   },
   "main|lycodon_striatus|Lycodon striatus": {
     "exhausted": true,
-    "id_above": 418301451
+    "id_above": 418223279
   },
   "main|lycodon_travancoricus|Lycodon travancoricus": {
     "exhausted": true,
@@ -405,7 +405,7 @@
   },
   "main|naja_naja|Naja naja": {
     "exhausted": true,
-    "id_above": 418276295
+    "id_above": 418725143
   },
   "main|oligodon_arnensis|Oligodon arnensis": {
     "exhausted": true,
@@ -453,7 +453,7 @@
   },
   "main|ptyas_mucosa|Ptyas mucosa": {
     "exhausted": false,
-    "id_above": 293695042
+    "id_above": 335588976
   },
   "main|python_molurus|Python molurus": {
     "exhausted": true,
