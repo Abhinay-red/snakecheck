@@ -38,7 +38,7 @@ classes:
   fowlea_piscator:
     venomous: false
     risk: harmless
-    cap: 1500
+    cap: 1700
     taxa:
     - name: Fowlea piscator
       group: core
@@ -46,7 +46,7 @@ classes:
   ptyas_mucosa:
     venomous: false
     risk: harmless
-    cap: 1500
+    cap: 1800
     taxa:
     - name: Ptyas mucosa
       group: core
@@ -54,7 +54,10 @@ classes:
   naja_naja:
     venomous: true
     risk: dangerous
-    cap: 1500
+    cap: 3000
+    limits:  # k001: more photos per observation
+      photos_per_observation: 4
+      photos_per_observer_per_class: 60
     taxa:
     - name: Naja naja
       group: core
@@ -95,6 +98,8 @@ classes:
     venomous: false
     risk: harmless
     cap: 1500
+    limits:  # k001: more photos per observation
+      photos_per_observation: 3
     taxa:
     - name: Lycodon aulicus
       group: core
@@ -126,7 +131,10 @@ classes:
   bungarus_caeruleus:
     venomous: true
     risk: dangerous
-    cap: 1500
+    cap: 3000
+    limits:  # k001: more photos per observation
+      photos_per_observation: 6
+      photos_per_observer_per_class: 60
     taxa:
     - name: Bungarus caeruleus
       group: core
@@ -135,6 +143,8 @@ classes:
     venomous: false
     risk: harmless
     cap: 1500
+    limits:  # k001: more photos per observation
+      photos_per_observation: 3
     taxa:
     - name: Dendrelaphis tristis
       group: core
@@ -151,6 +161,8 @@ classes:
     venomous: false
     risk: harmless
     cap: 1500
+    limits:  # k001: more photos per observation
+      photos_per_observation: 3
     taxa:
     - name: Oligodon taeniolatus
       group: core
@@ -199,6 +211,8 @@ classes:
     venomous: false
     risk: harmless
     cap: 1500
+    limits:  # k001: more photos per observation
+      photos_per_observation: 3
     taxa:
     - name: Lycodon fasciolatus
       group: core
@@ -255,6 +269,8 @@ classes:
     venomous: false
     risk: harmless
     cap: 1500
+    limits:  # k001: more photos per observation
+      photos_per_observation: 3
     taxa:
     - name: Lycodon striatus
       group: core

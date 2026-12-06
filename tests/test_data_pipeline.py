@@ -208,3 +208,20 @@ def test_local_images_go_to_external_test(env, tmp_path):
                      "external_test") == 5
     assert add_local(cfg, paths, folder, "not_a_snake", "me", "own_photos", "own", "local001",
                      "external_test") == 0           # re-adding the same files does nothing
+
+
+def test_rescan_with_raised_class_limits_adds_more_photos_per_observation(env):
+    cfg, paths = env
+    client = FakeINat()
+    fetch_dataset.cmd_resolve(cfg, paths, client)
+    run_add(cfg, paths, client, "b001", 40, classes=["cobra"])
+    before = Counter(r["observation_id"] for r in read_catalog(paths.catalog))
+    assert max(before.values()) <= cfg["limits"]["photos_per_observation"]
+    cfg["classes"]["cobra"]["limits"] = {"photos_per_observation": 3}
+    run_add(cfg, paths, client, "k001", 10, classes=["cobra"])   # without --rescan: continues from the cursor
+    fetch_dataset.cmd_add(cfg, paths, client, "k002", 10, "main", ["cobra"], rescan=True)
+    rows = read_catalog(paths.catalog)
+    k2 = [r for r in rows if r["batch"] == "k002"]
+    assert len(k2) == 10 and all(r["observation_id"] in before for r in k2)   # third photos of old observations
+    assert max(Counter(r["observation_id"] for r in rows).values()) == 3
+    assert len({r["image_id"] for r in rows}) == len(rows)

@@ -135,7 +135,9 @@ class Fetcher:
         self.state = load_json(paths.fetch_state, {})
         catalog = read_catalog(paths.catalog)
         self.seen_photos = {r["image_id"] for r in catalog}
-        self.seen_obs = {r["observation_id"] for r in catalog if r["observation_id"]}
+        # observation -> (class, photos already taken), so a raised per-observation limit can add more
+        self.obs_photos = Counter(r["observation_id"] for r in catalog if r["observation_id"])
+        self.obs_class = {r["observation_id"]: r["class"] for r in catalog if r["observation_id"]}
         self.seen_sha = {r["sha256"] for r in catalog}
         self.class_count = Counter((r["pool"], r["class"]) for r in catalog)
         self.observer_count = Counter((r["class"], r["observer_id"]) for r in catalog)
@@ -155,7 +157,9 @@ class Fetcher:
     def _take_observation(self, obs: dict, cls: str, group: str, taxon: dict, want: int,
                           max_per_species: int | None = None) -> list[dict]:
         obs_id = str(obs["id"])
-        if obs_id in self.seen_obs:
+        limits = {**self.limits, **self.cfg["classes"][cls].get("limits", {})}   # per-class override
+        taken = self.obs_photos[obs_id]
+        if taken and (self.obs_class[obs_id] != cls or taken >= limits["photos_per_observation"]):
             self.skips["observation already in catalog"] += 1
             return []
         sp = self.species_key((obs.get("taxon") or {}).get("name", ""))
@@ -170,10 +174,10 @@ class Fetcher:
         if not observer:
             self.skips["no observer id"] += 1
             return []
-        per_observer = self.limits["photos_per_observer_per_class"]
+        per_observer = limits["photos_per_observer_per_class"]
         rows = []
         for photo in obs.get("photos", []):
-            if len(rows) >= min(want, self.limits["photos_per_observation"]):
+            if len(rows) >= min(want, limits["photos_per_observation"] - taken):
                 break
             if self.observer_count[(cls, observer)] >= per_observer:
                 self.skips["observer cap reached"] += 1
@@ -221,7 +225,8 @@ class Fetcher:
             self.seen_sha.add(sha)
             self.observer_count[(cls, observer)] += 1
         if rows:
-            self.seen_obs.add(obs_id)
+            self.obs_photos[obs_id] += len(rows)
+            self.obs_class[obs_id] = cls
             self.species_count[(self.pool, cls, sp)] += len(rows)
             self.group_count[(self.pool, cls, group)] += len(rows)
         return rows
@@ -329,8 +334,12 @@ class Fetcher:
         return quotas
 
 
-def cmd_add(cfg, paths, client, batch, per_class, pool, classes):
+def cmd_add(cfg, paths, client, batch, per_class, pool, classes, rescan=False):
     f = Fetcher(cfg, paths, client, batch, pool)
+    if rescan:   # start these classes' searches from the beginning (e.g. after raising their limits)
+        for key in list(f.state):
+            if key.split("|")[:2] in ([pool, c] for c in classes or cfg["classes"]):
+                f.state[key] = {"id_above": 0, "exhausted": False}
     total = 0
     for cls in classes or list(cfg["classes"]):
         total += sum(f.fetch_class(cls, per_class).values())
@@ -391,6 +400,8 @@ def main(argv=None):
     a.add_argument("--per-class", type=int, default=100)
     a.add_argument("--pool", default="main")
     a.add_argument("--classes", nargs="+")
+    a.add_argument("--rescan", action="store_true",
+                   help="search these classes again from the start (after raising their cap or limits)")
     sub.add_parser("restore")
     sub.add_parser("status")
     args = ap.parse_args(argv)
@@ -404,7 +415,7 @@ def main(argv=None):
         bad = [c for c in (args.classes or []) if c not in cfg["classes"]]
         if bad:
             raise SystemExit(f"Unknown class(es): {bad}. Known: {list(cfg['classes'])}")
-        cmd_add(cfg, paths, client, args.batch, args.per_class, args.pool, args.classes)
+        cmd_add(cfg, paths, client, args.batch, args.per_class, args.pool, args.classes, args.rescan)
     elif args.cmd == "restore":
         cmd_restore(paths, client)
     else:
