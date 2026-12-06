@@ -111,3 +111,48 @@ def test_old_six_class_collapse(info):
     p = np.eye(len(CLASSES))[[0, 3, 6]]   # boiga predicted for ptyas: still "non_venomous" in old classes
     m = se.legacy_six(y, p, info)
     assert m["macro_recall"] == 1.0
+
+
+def test_temperature_scaling_round_trip():
+    rng = np.random.default_rng(0)
+    logits = rng.normal(size=(200, 5)) * 3
+    y = logits.argmax(1)
+    p = np.exp(logits) / np.exp(logits).sum(1, keepdims=True)
+    assert np.allclose(se.temperature_scale(p, 1.0), p)
+    p2 = se.temperature_scale(p, 2.0)
+    assert np.allclose(p2.sum(1), 1) and (p2.max(1) <= p.max(1) + 1e-9).all()
+    # labels = argmax, so a sharper (lower) temperature fits best
+    assert se.fit_temperature(y, p) < 1.0
+
+
+def test_top_confusions_and_pairs():
+    cm = np.array([[5, 3, 0], [1, 4, 0], [0, 2, 6]])
+    names = ["naja_naja", "ptyas_mucosa", "not_a_snake"]
+    info = [{"risk": "dangerous"}, {"risk": "harmless"}, {"risk": "not_a_snake"}]
+    top = se.top_confusions(cm, names, info, k=2)
+    assert (top[0]["true"], top[0]["pred"], top[0]["count"]) == ("naja_naja", "ptyas_mucosa", 3)
+    assert top[0]["true_risk"] == "dangerous" and top[0]["pred_risk"] == "harmless"
+    pairs = se.confused_pairs(cm, names)
+    assert pairs[0] == {"a": "naja_naja", "b": "ptyas_mucosa", "count": 4, "a_to_b": 3, "b_to_a": 1}
+
+
+def test_tradeoff_rows(info):
+    rng = np.random.default_rng(1)
+    y = np.repeat(np.arange(len(CLASSES)), 10)
+    p = rng.dirichlet(np.ones(len(CLASSES)), size=len(y))
+    p[np.arange(len(y)), y] += 1
+    p /= p.sum(1, keepdims=True)
+    rows = se.tradeoff(y, p, y, p, info)
+    assert len(rows) == 8
+    assert all(0 <= r["harmless_recall"] <= 1 for r in rows)
+
+
+def test_topk_rule_flags_dangerous_in_top_k(info):
+    # classes: naja_naja(d), hypnale_hypnale(d), ptyas_mucosa, boiga_trigonata, other_harmless, other_dangerous(d), not_a_snake
+    p = np.array([[0.08, 0.0, 0.80, 0.05, 0.05, 0.0, 0.02]])
+    assert se.topk_danger(p, info, 1).tolist() == [False]
+    assert se.topk_danger(p, info, 2).tolist() == [True]
+    assert se.topk_danger(p, info, 2, min_prob=0.10).tolist() == [False]
+    # P(dangerous)=0.08 is under t=0.5: harmless without the rule, dangerous with top-2
+    assert se.decide(p, info, 0.5, 0.0)[0] == se.CALL_HARMLESS
+    assert se.decide(p, info, 0.5, 0.0, topk=(2, 0.05))[0] == se.CALL_DANGEROUS

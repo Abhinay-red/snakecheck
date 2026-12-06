@@ -18,7 +18,8 @@ SnakeCheck tells you from a photo whether a snake is venomous or not. The plan i
 | `scripts/add_local_images.py` | Adds photos from elsewhere (your own photos, SnakeCLEF, ropes and sticks for `not_a_snake`), by default into the external test set. |
 | `scripts/build_splits.py` | Removes near-duplicate photos, splits by observer, freezes val/test in `manifests/eval_frozen.csv`, and can write `split/class/` folders. |
 | `scripts/zip_dataset.py` | Zips the split folders, manifests and training code into one file to upload to Kaggle (or Colab). |
-| `scripts/train.py` | Species-level training in PyTorch + timm (ConvNeXt-Base at 384 px by default, 2 GPUs, focal loss, class-balanced sampling). Classes are the folders in `train/` (about 60). Picks the best epoch by val macro recall, picks the dangerous and "can't tell" thresholds on val, then scores test and test_external (Telangana, with and without the location prior) once. |
+| `scripts/train.py` | Species-level training in PyTorch + timm/open_clip (run 2 default: BioCLIP 2 ViT-L/14 at 224 px with the head started from the species names, layer-wise lr decay, weight EMA, a risk-group loss and val temperature calibration; `--preset run1`/`run2` give earlier runs' settings; run 3 adds dangerous-photo loss weight, per-class oversampling, phone-photo augmentation, the top-k warning rule and a misses list). 2 GPUs, class-balanced sampling. Classes are the folders in `train/` (about 60). Picks the best epoch by val macro recall, picks the dangerous and "can't tell" thresholds on val, then scores test and test_external (Telangana, with and without the location prior) once. |
+| `scripts/analyze_run.py` | Which species a finished run mixes up, from its `metrics.json` or `snakecheck_run.zip`, plus the threshold trade-off table. |
 | `scripts/species_eval.py` | Class risk lookup, Telangana location prior, the decision rule (dangerous / harmless / not a snake / can't tell) and all metrics: macro recall, top-1/3, venomous and harmless recall, Big Four species recall, and the old 6-class view for comparing with run 1. |
 | `plans/` | `species_plan.md` (the 60-class plan), `venom_risk.csv` (risk per species), `presence_by_state.csv` (iNaturalist records per species per state, used for the location prior), `india_species.csv`. |
 | `scripts/snake_eval.py` | Evaluation for the old 6-class Keras model (kept for reference). |
@@ -132,7 +133,7 @@ venom risk is looked up from the species, as in Bolon et al. 2022. See
 
 **Locally**: `pip install -r requirements-train.txt`, then
 `python scripts/train.py --data_dir data/splits`. A quick check on CPU:
-`python scripts/train.py --backbone resnet18 --no_pretrained --img_size 96 --epochs 2 --warm_epochs 1 --limit_per_class 10`.
+`python scripts/train.py --preset run1 --backbone resnet18 --no_pretrained --img_size 96 --epochs 2 --warm_epochs 1 --limit_per_class 10`.
 
 **How a photo is judged** (`scripts/species_eval.py`):
 
@@ -169,5 +170,7 @@ Results from the last run, from the notebook outputs:
 - [x] Threshold now picked on val to catch at least 95% of venomous snakes (sum of the venomous class probabilities).
 - [x] `requirements-train.txt` for local training (`requirements-data.txt` covers the data scripts).
 - [x] Species-level training (about 60 classes, ConvNeXt-Base at 384 px, focal loss, location prior, can't tell).
-- [ ] Download the 57-species data, then train on Kaggle and check the targets on Telangana.
+- [x] Species run 1 on Kaggle (ConvNeXt-B 384): Telangana macro recall 0.736, venomous recall 0.986, harmless recall 0.60, Bungarus 0.68, Naja 0.77. Targets not met.
+- [x] Species run 2 (BioCLIP 2): India test met all targets (macro recall 0.804); Telangana venomous recall 0.931 and Bungarus 0.53-0.58 failed. Best epoch 6.
+- [ ] Species run 3 (12 epochs, dangerous photos weighted x2, cobra/krait and look-alikes oversampled, phone-photo augmentation, top-k warning rule scored, misses list) and check Telangana.
 - [ ] Phone model (distilled from the big one) and the app: on hold.

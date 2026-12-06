@@ -260,13 +260,30 @@ def group_probs(probs: np.ndarray, info) -> dict:
             "not_a_snake": probs[:, m["not_a_snake"]].sum(1)}
 
 
-def decide(probs: np.ndarray, info, t: float, c: float) -> np.ndarray:
-    """The app's answer per image: CALL_DANGEROUS / HARMLESS / NOT_SNAKE / CANT_TELL."""
+def topk_danger(probs: np.ndarray, info, k: int, min_prob: float = 0.0) -> np.ndarray:
+    """SnakeCLEF-style warning: True where a dangerous species is among the top-k
+    classes with probability >= min_prob."""
+    d = risk_masks(info)["dangerous"]
+    k = min(k, probs.shape[1])
+    top = np.argsort(-probs, 1)[:, :k]
+    hit = d[top] & (np.take_along_axis(probs, top, 1) >= min_prob)
+    return hit.any(1)
+
+
+def decide(probs: np.ndarray, info, t: float, c: float, topk: tuple | None = None) -> np.ndarray:
+    """The app's answer per image: CALL_DANGEROUS / HARMLESS / NOT_SNAKE / CANT_TELL.
+
+    topk = (k, min_prob) adds the top-k warning: also "dangerous" when a dangerous
+    species is in the top k with at least min_prob.
+    """
     g = group_probs(probs, info)
     calls = np.where(g["harmless_snake"] >= g["not_a_snake"], CALL_HARMLESS, CALL_NOT_SNAKE)
     conf = np.maximum(g["harmless_snake"], g["not_a_snake"])
     calls = np.where(conf < c, CALL_CANT_TELL, calls)
-    return np.where(g["dangerous"] >= t, CALL_DANGEROUS, calls)
+    danger = g["dangerous"] >= t
+    if topk:
+        danger |= topk_danger(probs, info, int(topk[0]), float(topk[1]))
+    return np.where(danger, CALL_DANGEROUS, calls)
 
 
 def true_groups(y: np.ndarray, info) -> np.ndarray:
@@ -285,14 +302,14 @@ def pick_danger_threshold(y, probs, info, target=0.95) -> float:
     return float(s[max(int(math.ceil(target * len(s))), 1) - 1])
 
 
-def pick_cant_tell(y, probs, info, t, target=0.97) -> float:
+def pick_cant_tell(y, probs, info, t, target=0.97, topk=None) -> float:
     """Smallest c that lifts dangerous recall (can't tell counted as caught) to `target`."""
     y = np.asarray(y)
     is_d = true_groups(y, info) == 0
     if not is_d.any():
         return 0.0
     for c in np.round(np.arange(0.0, 1.0001, 0.01), 2):
-        calls = decide(probs[is_d], info, t, c)
+        calls = decide(probs[is_d], info, t, c, topk)
         if np.isin(calls, (CALL_DANGEROUS, CALL_CANT_TELL)).mean() >= target:
             return float(c)
     return 1.0
@@ -324,7 +341,7 @@ def _rate(num, den):
     return float(num / den) if den else float("nan")
 
 
-def evaluate(y, probs, info, t: float, c: float, min_support: int = 20) -> dict:
+def evaluate(y, probs, info, t: float, c: float, min_support: int = 20, topk=None) -> dict:
     y, probs = np.asarray(y), np.asarray(probs)
     names = [i["name"] for i in info]
     n = len(names)
@@ -341,12 +358,13 @@ def evaluate(y, probs, info, t: float, c: float, min_support: int = 20) -> dict:
     top3 = np.argsort(-probs, 1)[:, :3]
 
     tg = true_groups(y, info)
-    calls = decide(probs, info, t, c)
+    calls = decide(probs, info, t, c, topk)
     g = group_probs(probs, info)
     d, h, ns = tg == 0, tg == 1, tg == 2
     snakes = tg != 2
     risk = {
         "threshold_dangerous": float(t), "threshold_cant_tell": float(c),
+        "topk_rule": list(topk) if topk else None,
         "dangerous_images": int(d.sum()), "harmless_snake_images": int(h.sum()), "not_a_snake_images": int(ns.sum()),
         # The app treats "can't tell" as dangerous, so it counts as caught.
         "venomous_recall": _rate((d & np.isin(calls, (CALL_DANGEROUS, CALL_CANT_TELL))).sum(), d.sum()),
@@ -463,3 +481,104 @@ def format_report(name: str, m: dict, max_rows: int = 80) -> str:
             flag = "" if v["support"] >= 20 else "  (n<20)"
             out.append(f"{k:<32}{v['risk']:<12}{v['support']:>5}{v['recall']:>8.3f}{v['precision']:>7.3f}{flag}")
     return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Calibration, confusions and the threshold trade-off (run 2)
+# ---------------------------------------------------------------------------
+
+def temperature_scale(probs: np.ndarray, T: float) -> np.ndarray:
+    """Softmax(logits / T), computed from probabilities (log p = logits + const)."""
+    if T == 1.0:
+        return probs
+    z = np.log(np.clip(probs, 1e-12, 1.0)) / T
+    z -= z.max(1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(1, keepdims=True)
+
+
+def fit_temperature(y, probs, grid=None) -> float:
+    """Temperature that minimises the negative log-likelihood on (val) labels."""
+    y = np.asarray(y)
+    grid = np.round(np.arange(0.5, 3.01, 0.05), 2) if grid is None else grid
+    best, best_nll = 1.0, float("inf")
+    for T in grid:
+        p = temperature_scale(probs, float(T))
+        nll = -np.log(np.clip(p[np.arange(len(y)), y], 1e-12, 1.0)).mean()
+        if nll < best_nll:
+            best, best_nll = float(T), nll
+    return best
+
+
+def top_confusions(cm, names, info=None, k: int = 25, min_count: int = 1) -> list[dict]:
+    """Largest off-diagonal cells of a confusion matrix: true class -> predicted class."""
+    cm = np.asarray(cm)
+    risk = [i["risk"] for i in info] if info else [None] * len(names)
+    out = []
+    for i in range(len(names)):
+        n = int(cm[i].sum())
+        for j in range(len(names)):
+            if i != j and cm[i, j] >= min_count:
+                out.append({"true": names[i], "pred": names[j], "count": int(cm[i, j]), "of": n,
+                            "share": float(cm[i, j] / n) if n else float("nan"),
+                            "true_risk": risk[i], "pred_risk": risk[j]})
+    out.sort(key=lambda d: (-d["count"], -d["share"]))
+    return out[:k]
+
+
+def confused_pairs(cm, names, k: int = 15) -> list[dict]:
+    """Species pairs mixed up in either direction, summed (A->B plus B->A)."""
+    cm = np.asarray(cm)
+    pairs = []
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            c = int(cm[i, j] + cm[j, i])
+            if c:
+                pairs.append({"a": names[i], "b": names[j], "count": c,
+                              "a_to_b": int(cm[i, j]), "b_to_a": int(cm[j, i])})
+    pairs.sort(key=lambda d: -d["count"])
+    return pairs[:k]
+
+
+def tradeoff(y_val, p_val, y, p, info, danger_targets=(0.90, 0.93, 0.95, 0.97),
+             cant_tell_extra=(0.0, 0.02)) -> list[dict]:
+    """How harmless recall and can't-tell rate move with the val recall targets.
+
+    For each (danger_recall, cant_tell_recall = danger_recall + extra) pair the
+    thresholds are picked on val and applied to (y, p), like the main run.
+    """
+    rows = []
+    for dt in danger_targets:
+        t = pick_danger_threshold(y_val, p_val, info, dt)
+        for ex in cant_tell_extra:
+            ct = min(dt + ex, 1.0)
+            c = pick_cant_tell(y_val, p_val, info, t, ct) if ex > 0 else 0.0
+            r = evaluate(y, p, info, t, c)["risk"]
+            rows.append({"rule": "sum", "val_danger_recall": dt, "val_with_cant_tell": ct, "t": t, "c": c,
+                         "venomous_recall": r["venomous_recall"], "harmless_recall": r["harmless_recall"],
+                         "cant_tell_rate": r["cant_tell_rate"],
+                         "harmless_called_dangerous": r["harmless_called_dangerous"]})
+    return rows
+
+
+def topk_tradeoff(y_val, p_val, y, p, info, t, c, ks=(2, 3, 5), min_probs=(0.05, 0.10, 0.20),
+                  ct_target: float = 0.97) -> list[dict]:
+    """The top-k warning added on top of the main thresholds (t, c from val).
+
+    c is re-picked on val for each rule, so the can't-tell share can shrink when the
+    rule already catches the doubtful snakes.
+    """
+    rows = []
+    for k in ks:
+        for mp in min_probs:
+            rule = (k, mp)
+            c2 = pick_cant_tell(y_val, p_val, info, t, ct_target, rule) if c > 0 else 0.0
+            rv = evaluate(y_val, p_val, info, t, c2, topk=rule)["risk"]
+            r = evaluate(y, p, info, t, c2, topk=rule)["risk"]
+            rows.append({"rule": f"top-{k} >= {mp:.2f}", "k": k, "min_prob": mp, "c": c2,
+                         "val_venomous_recall": rv["venomous_recall"], "val_harmless_recall": rv["harmless_recall"],
+                         "venomous_recall": r["venomous_recall"], "harmless_recall": r["harmless_recall"],
+                         "cant_tell_rate": r["cant_tell_rate"],
+                         "venomous_recall_without_cant_tell": r["venomous_recall_without_cant_tell"]})
+    return rows
+

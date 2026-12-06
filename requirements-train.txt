@@ -4,3 +4,4 @@ torch>=2.1
 torchvision>=0.16
 timm>=1.0
 matplotlib
+open_clip_torch>=2.24   # BioCLIP 2 backbone (run 2)
