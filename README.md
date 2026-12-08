@@ -155,7 +155,9 @@ thresholds, prior weights), `metrics.json`, `history.csv` and confusion matrices
 
 The original dataset (about 11,800 images) is lost. The new data pipeline is in place (see above); the data still has to be downloaded.
 
-Results from the last run, from the notebook outputs:
+**Latest: species run 3 (Dec 6, BioCLIP 2, 60 classes).** India test passes every target (venomous recall 0.978, harmless 0.909, Big Four 0.86 to 0.93, macro 0.783). Telangana does not yet: venomous 0.938 (target 0.95), krait 0.63 (n=19); harmless 0.866, cobra 0.82, Russell's viper and saw-scaled viper 1.0 pass. Full table and verdict: [`results/run3/RESULTS.md`](results/run3/RESULTS.md).
+
+Results from the old 6-class Keras run, from the notebook outputs (leaky split, optimistic):
 
 - Macro F1 0.917, ROC-AUC 0.991, accuracy 0.91.
 - All four venomous classes passed their 0.90 recall gate.
